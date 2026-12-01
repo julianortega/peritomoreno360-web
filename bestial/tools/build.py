@@ -18,9 +18,10 @@ LOGO = "logo"                           # "logo" usa assets/img/logo-negro.png y
 EMAIL = "julian.ortega@peritomoreno360.com"  # contacto de la web (aviso legal, privacidad, pedidos)
 INSTAGRAM = ""                          # URL completa; vacío = icono sin enlace
 TIKTOK = ""
-TITULAR = "Formentera Brands S.L."      # empresa titular de la web (aviso legal y pie)
-CIF = "B93776763"
-DOMICILIO = "Urb. Las Dalias 9, 39100 Bezana (Cantabria)"
+# Titular de la web y de la marca: siempre Perito Moreno 360 S.L. (Julián, 25/11/2026). Quien vende en cada local va en SOCIEDADES.
+TITULAR = "Perito Moreno 360 S.L."      # empresa titular de la web (aviso legal, pie y propiedad intelectual)
+CIF = "B21797493"
+DOMICILIO = "Urbanización Las Dalias 9, 39100 Santa Cruz de Bezana (Cantabria)"
 # Sociedades que venden en cada local: cada pedido online lo vende y factura la del local que lo prepara.
 # (razón social, CIF, domicilio social). Un local que no esté en SOCIEDAD_LOCAL no acepta pedidos desde esta web.
 SOCIEDADES = {

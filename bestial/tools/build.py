@@ -34,9 +34,9 @@ APPS_DELIVERY = ["Uber Eats"]
 PEDIDOS_ONLINE = False                  # False = cartel «muy pronto» en Pide online y Pago (el montador se puede usar igual)
 # Locales (de Flight Director). Horarios pendientes. Tipo: "local", "cocina" (solo reparto) o "pronto" (en obras).
 LOCALES = [
-    ("Melancólicos", "Paseo de los Melancólicos, 7 · Madrid", "[Horario]", "cocina"),
+    ("Melancólicos", "Paseo de los Melancólicos, 7 · Madrid", "Todos los días, de 12:00 a 23:00", "cocina"),
     ("Manuel Becerra", "Calle Vizconde de Matamala, 7 · Madrid", "[Horario]", "cocina"),
-    ("Majadahonda", "Av. Reyes Católicos, 8 · Majadahonda", "[Horario]", "cocina"),
+    ("Majadahonda", "Av. Reyes Católicos, 8 · Majadahonda", "Todos los días, de 12:00 a 23:00", "cocina"),
     ("San Germán", "Calle San Germán, 11 · Madrid", "Abrimos muy pronto", "pronto"),
     ("Moratalaz", "C. del Arroyo de las Pilillas, 16 · Madrid", "Abrimos muy pronto", "pronto"),  # franquicia en el mercado Galerías Efe (10/12)
 ]

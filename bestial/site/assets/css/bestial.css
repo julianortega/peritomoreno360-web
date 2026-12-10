@@ -112,10 +112,10 @@ section{scroll-margin-top:90px}
 .steps span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:800}
 @media (max-width:860px){.band{grid-template-columns:1fr}}
 
-/* Vídeos */
+/* Fotos de cocina */
 .vid{position:relative;border-radius:var(--r);overflow:hidden;background:var(--ink);color:#fff;min-height:260px}
 .vid>img,.vid>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid>img{filter:brightness(.62)}
+.vid>img{filter:none}
 .vid .live{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.1em}
 .vid .live i{width:8px;height:8px;border-radius:999px;background:var(--red)}
 .vid .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:999px;background:var(--red);box-shadow:0 0 0 10px rgba(209,31,50,.25)}
@@ -368,7 +368,7 @@ section{scroll-margin-top:90px}
 /* Avances del inicio */
 .teaser{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
 .teaser-img{position:relative;display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--ink)}
-.teaser-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);transition:transform .4s}
+.teaser-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .teaser-img:hover img{transform:scale(1.04)}
 .teaser-img .live{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.1em}
 .teaser-img .live i{width:8px;height:8px;border-radius:999px;background:var(--red)}

@@ -13,7 +13,7 @@ from carta import calc_data, shop_data, PRODUCTS
 MARCA = "Bestial"                       # nombre corto: logo de texto, títulos, «Los Bestiales», «Dúo Bestial»…
 MARCA_COMPLETA = "Bestial Burritos & Tacos"
 CIUDAD = "Madrid"
-DOMINIO = ""                            # p. ej. "https://www.bestialburritos.com" (vacío mientras no haya dominio)
+DOMINIO = "https://www.bestialburritosytacos.com"  # dominio de Julián en Ionos (10/12/2026); vacío = sin dominio
 LOGO = "logo"                           # "logo" usa assets/img/logo-negro.png y logo-blanco.png; "" usa el nombre en texto
 EMAIL = "julian.ortega@peritomoreno360.com"  # contacto de la web (aviso legal, privacidad, pedidos)
 INSTAGRAM = ""                          # URL completa; vacío = icono sin enlace

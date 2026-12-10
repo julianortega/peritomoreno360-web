@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://www.bestialburritosytacos.com/sitemap.xml

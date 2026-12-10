@@ -35,21 +35,24 @@ PEDIDOS_ONLINE = False                  # False = cartel «muy pronto» en Pide 
 # Locales (de Flight Director). Horarios pendientes. Tipo: "local", "cocina" (solo reparto) o "pronto" (en obras).
 LOCALES = [
     ("Melancólicos", "Paseo de los Melancólicos, 7 · Madrid", "[Horario]", "cocina"),
-    ("Manuel Becerra", "Calle Vizconde de Matamala, 7 · Madrid", "[Horario]", "local"),
-    ("Majadahonda", "Av. Reyes Católicos, 8 · Majadahonda", "Abrimos muy pronto", "pronto"),
+    ("Manuel Becerra", "Calle Vizconde de Matamala, 7 · Madrid", "[Horario]", "cocina"),
+    ("Majadahonda", "Av. Reyes Católicos, 8 · Majadahonda", "[Horario]", "cocina"),
     ("San Germán", "Calle San Germán, 11 · Madrid", "Abrimos muy pronto", "pronto"),
+    ("Moratalaz", "C. del Arroyo de las Pilillas, 16 · Madrid", "Abrimos muy pronto", "pronto"),  # franquicia en el mercado Galerías Efe (10/12)
 ]
 # SEO de cada local: página propia en /locales/<slug>. Zona = barrio o municipio por el que la gente busca.
 # (slug, zona, código postal, localidad, texto propio de la página)
 LOCALES_SEO = {
     "Melancólicos": ("melancolicos", "Arganzuela", "28005", "Madrid",
-        "Nuestra cocina de Melancólicos, junto a Madrid Río, prepara cada día los burritos, bowls y tacos que llegan a domicilio por Arganzuela y alrededores. No tiene sala: pídelo a casa o pasa a recogerlo sin esperar."),
+        "Nuestra cocina de Melancólicos, junto a Madrid Río, prepara cada día los burritos, bowls y tacos que llegan a domicilio por Arganzuela y alrededores. Pídelo a casa o pasa a recogerlo sin esperar."),
     "Manuel Becerra": ("manuel-becerra", "Manuel Becerra", "28028", "Madrid",
-        "A un paso de la plaza de Manuel Becerra, en la calle Vizconde de Matamala. Cocina abierta, tu burrito montado delante de ti y sitio para comer. También a domicilio y para recoger."),
+        "A un paso de la plaza de Manuel Becerra, en la calle Vizconde de Matamala. Tu burrito recién montado, a domicilio por la zona o listo para recoger sin esperar."),
     "Majadahonda": ("majadahonda", "Majadahonda", "28220", "Majadahonda",
-        "Estamos montando nuestro local en la avenida Reyes Católicos. Muy pronto podrás comer aquí, pedir para recoger y recibir tu burrito a domicilio en Majadahonda."),
+        "En la avenida Reyes Católicos de Majadahonda. Burritos, bowls y tacos recién hechos, a domicilio por la zona o listos para recoger sin esperar."),
     "San Germán": ("san-german", "Tetuán", "28020", "Madrid",
-        "Estamos montando nuestro local en la calle San Germán. Muy pronto podrás comer aquí, pedir para recoger y recibir tu burrito a domicilio por Tetuán."),
+        "Estamos montando nuestra cocina en la calle San Germán. Muy pronto podrás pedir para recoger y recibir tu burrito a domicilio por Tetuán."),
+    "Moratalaz": ("moratalaz", "Moratalaz", "28030", "Madrid",
+        "Muy pronto abrimos en el mercado Galerías Efe, en la calle Arroyo de las Pilillas. Podrás pedir para recoger y recibir tu burrito a domicilio por Moratalaz."),
 }
 PRECIO = "€"                            # rango de precios para Google (€, €€…)
 # Club de clientes (fidelización). Las altas y los sellos los gestiona Flight Director (Club → Ajustes);
@@ -234,7 +237,7 @@ def products_json():
             d[pid] = {"name": m(name), "price": price}
     return d
 
-BADGE = {"local": "Local", "cocina": "Solo a domicilio y recogida", "pronto": "🚧 Próximamente"}
+BADGE = {"local": "Local", "cocina": "Domicilio y recogida", "pronto": "🚧 Próximamente"}  # todos son domicilio y recogida (Julián, 10/12/2026)
 
 def aviso_pedidos():
     if PEDIDOS_ONLINE:
@@ -390,11 +393,11 @@ def local_page(nombre, dir_, horario, tipo):
     if tipo == "cocina":
         h1, title = f"Burritos a domicilio en {zona}", f"Burritos y tacos a domicilio en {zona} · {MARCA} {nombre}"
         desc = f"Burritos, bowls y tacos a domicilio en {zona} ({CIUDAD}) desde nuestra cocina de {nombre}. Pide online o recoge sin esperar."
-        modos = '<li>A domicilio por la zona</li><li>Pide y recoge sin colas</li><li>Sin sala para comer</li>'
+        modos = '<li>A domicilio por la zona</li><li>Pide y recoge sin colas</li>'
     elif tipo == "pronto":
         h1, title = f"Burritos y tacos en {zona}", f"{MARCA} en {zona}: abrimos muy pronto · {MARCA_COMPLETA}"
-        desc = f"Muy pronto abrimos {MARCA} en {dir_.split(' · ')[0]} ({zona}): burritos, bowls y tacos recién hechos para comer aquí, recoger o a domicilio."
-        modos = '<li>Comer aquí</li><li>Pide y recoge</li><li>A domicilio por la zona</li>'
+        desc = f"Muy pronto abrimos {MARCA} en {dir_.split(' · ')[0]} ({zona}): burritos, bowls y tacos recién hechos para recoger o a domicilio."
+        modos = '<li>Pide y recoge</li><li>A domicilio por la zona</li>'
     else:
         h1, title = f"Burritos y tacos en {zona}", f"Burritos y tacos en {zona}, {CIUDAD} · {MARCA} {nombre}"
         desc = f"{MARCA} {nombre}: burritos, bowls y tacos recién hechos en {dir_.split(' · ')[0]}. Ven a comer, recoge sin colas o pide a domicilio."

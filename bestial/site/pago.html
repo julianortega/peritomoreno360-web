@@ -50,25 +50,30 @@
 <section class="page-hero dots" style="padding:clamp(28px,4vw,44px) 0">
 <div class="wrap"><div><a href="/pedir" style="font-weight:700">← Seguir pidiendo</a><h1 class="display h-l" style="margin-top:8px">Tu pedido</h1></div></div>
 </section>
-<div class="soon-bar"><div class="wrap"><b>Muy pronto</b><span>Los pedidos online llegan en unos días. Ya puedes montar tu burrito y ver precios; para pedir hoy, usa Uber Eats o ven a tu Bestial.</span></div></div>
 <div class="wrap" style="padding-top:28px;padding-bottom:80px">
 <div class="shop">
-<form class="card form" onsubmit="return false">
-<h2 class="display" style="font-size:36px">Tus datos</h2>
-<div class="mode" role="group" aria-label="Cómo lo quieres"><button type="button" data-mode="domicilio" aria-pressed="true">A domicilio</button><button type="button" data-mode="recoger" aria-pressed="false">Recoger en local</button></div>
-<div class="field"><label for="p-nombre">Nombre</label><input id="p-nombre" autocomplete="name"></div>
-<div class="field"><label for="p-tel">Teléfono</label><input id="p-tel" type="tel" autocomplete="tel" inputmode="tel"></div>
-<label class="check"><input type="checkbox" id="p-club" checked> Soy del Club de los Luchadores: suma el sello a este teléfono</label>
-<div class="field" data-only="domicilio"><label for="p-dir">Dirección de entrega</label><input id="p-dir" autocomplete="street-address"></div>
-<div class="field"><label for="p-nota">Notas para la cocina (alergias, sin cebolla…)</label><textarea id="p-nota" rows="3"></textarea></div>
-<p class="notice">Muy pronto podrás pagar aquí con tarjeta y seguir tu pedido en directo. Mientras, pide en nuestra app de reparto o ven a vernos.</p>
-<p class="mut" style="font-size:14px">Al pagar aceptas las <a class="link" href="/condiciones-contratacion">condiciones de contratación</a> y nos das tus datos para preparar y entregar el pedido, como explicamos en la <a class="link" href="/privacidad">política de privacidad</a>.</p>
-<button class="btn btn-red" type="button" disabled>Pagar · <span data-total></span></button>
+<form class="card form" data-pedido-form novalidate>
+<h2 class="display" style="font-size:36px">Para recoger</h2>
+<p class="mut" style="font-size:14px">De momento los pedidos online son para recoger en el local. El reparto a domicilio llega muy pronto.</p>
+<fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">¿Dónde lo recoges?</legend>
+<label class="check"><input type="radio" name="local" value="MEL" checked> Bestial Melancólicos · Paseo de los Melancólicos, 7 · Madrid</label>
+<label class="check"><input type="radio" name="local" value="MAJ"> Bestial Majadahonda · Av. Reyes Católicos, 8</label>
+</fieldset>
+<div class="field"><label for="p-nombre">Nombre</label><input id="p-nombre" autocomplete="name" required></div>
+<div class="field"><label for="p-tel">Teléfono</label><input id="p-tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div class="field"><label for="p-email">Correo (para mandarte la confirmación)</label><input id="p-email" type="email" autocomplete="email"></div>
+<div class="field"><label for="p-hora">¿Para qué hora?</label><input id="p-hora" type="time" step="300"><small class="mut">Vacío = lo antes posible</small></div>
+<div class="field"><label for="p-alergia">Alergias</label><input id="p-alergia"></div>
+<div class="field"><label for="p-nota">Notas para la cocina (sin cebolla…)</label><textarea id="p-nota" rows="3"></textarea></div>
+<p class="notice" data-pedido-aviso hidden></p>
+<p class="mut" style="font-size:14px">Al pagar aceptas las <a class="link" href="/condiciones-contratacion">condiciones de contratación</a> y nos das tus datos para preparar el pedido, como explicamos en la <a class="link" href="/privacidad">política de privacidad</a>. El precio final lo calcula la cocina al confirmar.</p>
+<p class="notice" data-pedido-error role="alert" hidden></p>
+<button class="btn btn-red" type="submit" data-pagar>Pagar con tarjeta</button>
 </form>
 <aside class="cart" aria-label="Resumen">
 <h2 class="display">Resumen</h2>
 <div data-lines></div>
-<div class="totals"><div><span>Subtotal</span><b data-subtotal></b></div><div data-ship-row><span>Envío</span><b>Según la dirección</b></div></div>
+<div class="totals"><div><span>Subtotal</span><b data-subtotal></b></div></div>
 <div class="total"><span style="font-weight:800">Total</span><b data-total></b></div>
 </aside>
 </div>
@@ -93,5 +98,6 @@
 </div>
 </footer>
 <script src="/assets/js/bestial.js?v=e6be43a083" defer></script>
+<script src="/assets/js/pedido-online.js?v=1" defer></script>
 </body>
 </html>

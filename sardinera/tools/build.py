@@ -9,6 +9,10 @@ toca solo el bloque CONFIG y vuelve a ejecutar.
 """
 import json, pathlib, re, hashlib, html as _html
 from carta import CARTA, plato
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+from analitica import cabeza as _ga_cabeza, aviso as _ga_aviso
+GA_ID = "G-F2ELQEZQJK"   # Google Analytics 4 (Marketing 14/12/2026), con aviso de cookies
 
 # ============================== CONFIG ==============================
 MARCA = "La Sardinera"
@@ -165,6 +169,7 @@ def page(name, body, title, desc, active):
 <html lang="es">
 <head>
 <meta charset="utf-8">
+{_ga_cabeza(GA_ID)}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -189,6 +194,7 @@ def page(name, body, title, desc, active):
 {body}
 </main>
 {footer()}
+{_ga_aviso("/cookies")}
 <script src="/assets/js/sardinera.js?v={ver("assets/js/sardinera.js")}" defer></script>
 </body>
 </html>

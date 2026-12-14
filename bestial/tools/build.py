@@ -8,6 +8,10 @@ ejecutar este script. En el contenido, {{MARCA}} y {M} se sustituyen por el nomb
 """
 import json, pathlib, re, hashlib, html as _html
 from carta import calc_data, shop_data, PRODUCTS
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+from analitica import cabeza as _ga_cabeza, aviso as _ga_aviso
+GA_ID = "G-LY5YNWLLFD"   # Google Analytics 4 (Marketing 14/12/2026), con aviso de cookies
 
 # ============================== CONFIG ==============================
 MARCA = "Bestial"                       # nombre corto: logo de texto, títulos, «Los Bestiales», «Dúo Bestial»…
@@ -171,6 +175,7 @@ def page(name, body, title, desc, active, extra_head="", img="hero-burritos"):
 <html lang="es">
 <head>
 <meta charset="utf-8">
+{_ga_cabeza(GA_ID)}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_html.escape(title)}</title>
 <meta name="description" content="{_html.escape(desc)}">
@@ -195,6 +200,7 @@ def page(name, body, title, desc, active, extra_head="", img="hero-burritos"):
 {body}
 </main>
 {footer()}
+{_ga_aviso("/cookies")}
 <script src="/assets/js/bestial.js?v={ver("assets/js/bestial.js")}" defer></script>
 </body>
 </html>

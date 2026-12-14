@@ -7,6 +7,9 @@ Para cambiar dominio, correo, teléfono o tarifas, toca solo el bloque CONFIG y 
 import pathlib, sys, hashlib, json, html as _h
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import contenido as C
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools"))
+from analitica import cabeza as _ga_cabeza, aviso as _ga_aviso
+GA_ID = "G-1NFJ8VDT6F"   # Google Analytics 4 (Marketing 14/12/2026), con aviso de cookies
 
 # ============================== CONFIG ==============================
 MARCA = "Rumbo Norte Multiservicios"
@@ -76,7 +79,7 @@ def pagina(slug, titulo, desc, cuerpo, schema=None, og="website"):
     lista = schema if isinstance(schema, list) else ([schema] if schema else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lista)
     return f'''<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8">{_ga_cabeza(GA_ID)}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="{og}"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="{e(MARCA)}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{DOMINIO}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1C2B52"><link rel="icon" type="image/png" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -86,6 +89,7 @@ def pagina(slug, titulo, desc, cuerpo, schema=None, og="website"):
 {cabecera()}
 <main>{cuerpo}</main>
 {pie()}
+{_ga_aviso("/privacidad#cookies")}
 <script src="/assets/js/rumbonorte.js?v={ver('assets/js/rumbonorte.js')}" defer></script>
 </body></html>
 '''
@@ -330,7 +334,7 @@ PRIVACIDAD = f'''<h2>Responsable</h2><p>{TITULAR} (CIF {CIF}), {DOMICILIO}. Cont
 <h2>Cuánto tiempo</h2><p>Mientras dure la relación y, después, durante los plazos que exige la ley.</p>
 <h2>Destinatarios</h2><p>No cedemos tus datos a terceros salvo obligación legal o a los profesionales que colaboran en tu trabajo, solo con lo necesario para hacerlo.</p>
 <h2>Tus derechos</h2><p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:{EMAIL}">{EMAIL}</a>. Si no quedas conforme, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<h2>Cookies</h2><p>Esta web no usa cookies de seguimiento ni publicidad. Solo carga las fuentes tipográficas de Google Fonts.</p>'''
+<h2 id="cookies">Cookies</h2><p>Solo si las aceptas en el aviso, usamos cookies de analítica de Google Analytics (Google Ireland Ltd.) para saber de forma agregada cuántas visitas tiene la web, de dónde llegan y qué páginas se ven, y así mejorarla. Son las cookies _ga y _ga_* y duran hasta 2 años. Google puede tratar estos datos fuera del Espacio Económico Europeo con las garantías del Marco de Privacidad de Datos UE-EE. UU. Si las rechazas, no se instalan. No usamos cookies de publicidad. La web también carga las fuentes de Google Fonts, que no instalan cookies.</p><p><button type="button" class="btn btn-linea" data-cookies>Cambiar mis preferencias de cookies</button></p>'''
 
 JS = r'''(function(){
 var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');

@@ -96,3 +96,8 @@ textarea{min-height:130px;resize:vertical}
 /* legales */
 .legal{padding:64px 0 96px}.legal .wrap{max-width:820px}.legal h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:28px}
 .legal h2{font-size:1.35rem;margin:36px 0 10px}.legal p,.legal li{color:var(--gris);margin-bottom:10px}
+.transp{margin-top:28px;background:var(--hueso);border-radius:20px;padding:24px}
+.transp-fila{display:flex;gap:32px;margin:12px 0 10px;flex-wrap:wrap}
+.transp strong{display:block;font-weight:400;font-size:2rem;letter-spacing:-.04em;line-height:1.1}
+.transp small{color:var(--gris);font-size:.88rem}
+.transp p{color:var(--gris);font-size:.92rem}.transp .ast{font-size:.82rem;margin-top:4px}

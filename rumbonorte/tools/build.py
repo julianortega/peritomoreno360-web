@@ -16,11 +16,13 @@ TITULAR = "Perito Moreno 360 S.L."
 CIF = "B-21797493"
 DOMICILIO = "Urbanización Las Dalias 9, 39100 Santa Cruz de Bezana (Cantabria)"
 GRUPO_URL = "https://www.peritomoreno360.com"
-HORA = "30 €"
+HORA = "20 €"
 DESPLAZAMIENTO = "20 €"
 PREVENTIVO = "49 €"
+API = "https://flightdirector.peritomoreno360.com/api/web-contacto"   # envía el formulario al Gmail de Rumbo Norte
 # ====================================================================
 
+WA = "https://wa.me/34" + TELEFONO.replace(" ", "") if TELEFONO else ""
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 FONTS = "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500&display=swap"
@@ -154,27 +156,26 @@ def inicio():
 <section class="sec alt" id="tarifas"><div class="wrap">
 <div class="sec-cab"><span class="eyebrow">Tarifas</span><h2>Claras desde el principio.</h2></div>
 <div class="tarifas">
-<div class="precio dest"><small>Mano de obra</small><strong>{HORA}</strong><span>por hora</span></div>
-<div class="precio"><small>Desplazamiento</small><strong>{DESPLAZAMIENTO}</strong><span>por visita</span></div>
+<div class="precio dest"><small>Mano de obra</small><strong>{HORA}</strong><span>por hora*</span></div>
+<div class="precio"><small>Desplazamiento</small><strong>{DESPLAZAMIENTO}</strong><span>por visita*</span></div>
 <div class="precio"><small>Diagnóstico</small><strong>{DESPLAZAMIENTO}</strong><span>solo se factura el desplazamiento</span></div>
 <div class="precio"><small>Plan preventivo</small><strong>{PREVENTIVO}</strong><span>desde, al mes por local</span></div>
 </div>
-<p class="nota">IVA no incluido. Materiales aparte, siempre con presupuesto previo.</p>
+<p class="nota">*Precios sin IVA (21 % no incluido). Materiales aparte, siempre con presupuesto previo.</p>
 </div></section>
 
 <section class="sec contacto" id="presupuesto"><div class="wrap">
 <div><span class="eyebrow">Presupuesto</span><h2 style="margin:12px 0 20px">Cuéntanos qué necesitas.</h2>
 <p class="lead">Te respondemos con el precio antes de empezar. Escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a>{tel}.</p>
+<div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila"><div><strong>{HORA}</strong><small>mano de obra / hora*</small></div><div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento*</small></div></div><p>En el diagnóstico solo se cobra el desplazamiento.</p><p class="ast">*Precios sin IVA (21 % no incluido).</p></div>
 <div class="datos">{datos_tel}<div><span class="eyebrow">Correo</span><br><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><span class="eyebrow">Zonas</span><br>Santander y Madrid</div></div></div>
 <form id="form-presupuesto" novalidate>
-<div class="campos"><label>Nombre<input name="nombre" autocomplete="name" required></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label></div>
-<div class="campos"><label>Correo<input name="email" type="email" autocomplete="email" required></label><label>Zona<select name="zona"><option>Madrid</option><option>Santander</option></select></label></div>
-<label>Servicio<select name="servicio">{opts}</select></label>
-<label>¿Qué pasa?<textarea name="mensaje" required placeholder="Cuéntanos el trabajo, la dirección aproximada y cuándo te viene bien."></textarea></label>
+<div class="campos"><label>Nombre<input name="nombre" autocomplete="name" required></label><label>Teléfono o correo<input name="contacto" autocomplete="tel" inputmode="email" required placeholder="Para poder contestarte"></label></div>
+<div class="campos"><label>Servicio (opcional)<select name="servicio"><option value="">Elige si quieres</option>{opts}</select></label><label>Zona (opcional)<select name="zona"><option value="">Elige si quieres</option><option>Madrid</option><option>Santander</option></select></label></div>
+<label>¿Qué necesitas? (opcional)<textarea name="mensaje" placeholder="Cuéntanos el trabajo y cuándo te viene bien."></textarea></label>
 <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="legal-ok"><input type="checkbox" name="ok" required><span>He leído la <a href="/privacidad">política de privacidad</a>.</span></label>
 <div><button class="btn btn-azul" type="submit">Pedir presupuesto</button></div>
-<p class="aviso-form" id="aviso-form" role="status">Al enviar se abre tu correo con el mensaje ya escrito para {EMAIL}.</p>
+<p class="aviso-form" id="aviso-form" role="status">Te contestamos lo antes posible. Al enviar aceptas la <a href="/privacidad">política de privacidad</a>.</p>
 </form>
 </div></section>'''
     schema = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": MARCA, "slogan": LEMA,
@@ -184,7 +185,7 @@ def inicio():
     if TELEFONO:
         schema["telephone"] = "+34" + TELEFONO.replace(" ", "")
     return pagina("index", f"{MARCA} · Mantenimiento y reparaciones en Santander y Madrid",
-                  "Mantenimiento y reparaciones para viviendas, comunidades, locales y empresas en Santander y Madrid: electricidad, fontanería, pintura, carpintería y limpieza. Mano de obra 30 €/h.",
+                  "Mantenimiento y reparaciones para viviendas, comunidades, locales y empresas en Santander y Madrid: electricidad, fontanería, pintura, carpintería y limpieza. Mano de obra 20 €/h.",
                   cuerpo, schema)
 
 def legal(slug, titulo, html):
@@ -199,7 +200,7 @@ AVISO = f'''<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de
 <h2>Ley aplicable</h2><p>Este aviso se rige por la legislación española.</p>'''
 
 PRIVACIDAD = f'''<h2>Responsable</h2><p>{TITULAR} (CIF {CIF}), {DOMICILIO}. Contacto: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<h2>Qué datos tratamos y para qué</h2><p>Los datos que nos envías por correo o a través del formulario (nombre, correo, teléfono y la descripción del trabajo) se usan solo para responder a tu solicitud, preparar el presupuesto y, si lo aceptas, prestar el servicio y facturarlo.</p>
+<h2>Qué datos tratamos y para qué</h2><p>Los datos que nos envías por correo, WhatsApp o a través del formulario (nombre, teléfono o correo y la descripción del trabajo) se usan solo para responder a tu solicitud, preparar el presupuesto y, si lo aceptas, prestar el servicio y facturarlo.</p>
 <h2>Base legal</h2><p>Tu consentimiento al escribirnos y, si contratas, la ejecución del contrato y las obligaciones legales (fiscales y contables).</p>
 <h2>Cuánto tiempo</h2><p>Mientras dure la relación y, después, durante los plazos que exige la ley.</p>
 <h2>Destinatarios</h2><p>No cedemos tus datos a terceros salvo obligación legal o a los profesionales que colaboran en tu trabajo, solo con lo necesario para hacerlo.</p>
@@ -210,21 +211,23 @@ JS = r'''(function(){
 var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
 if(b&&n){b.addEventListener('click',function(){var a=n.classList.toggle('abierto');b.setAttribute('aria-expanded',a)});n.addEventListener('click',function(ev){if(ev.target.tagName==='A'){n.classList.remove('abierto');b.setAttribute('aria-expanded','false')}})}
 var f=document.getElementById('form-presupuesto');if(!f)return;
-f.addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(f),av=document.getElementById('aviso-form');
-if(d.get('web'))return;
-var nombre=(d.get('nombre')||'').trim(),email=(d.get('email')||'').trim(),msg=(d.get('mensaje')||'').trim();
-if(!nombre||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)||!msg){av.textContent='Rellena nombre, correo y qué necesitas.';return}
-if(!f.ok.checked){av.textContent='Marca que has leído la política de privacidad.';return}
-var cuerpo='Nombre: '+nombre+'\nCorreo: '+email+'\nTeléfono: '+(d.get('telefono')||'')+'\nZona: '+d.get('zona')+'\nServicio: '+d.get('servicio')+'\n\n'+msg;
-location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Presupuesto: '+d.get('servicio')+' ('+d.get('zona')+')')+'&body='+encodeURIComponent(cuerpo);
-av.textContent='Se ha abierto tu correo con el mensaje listo. Si no se abre, escríbenos a '+f.dataset.to+'.'});
+var av=document.getElementById('aviso-form'),bt=f.querySelector('button[type=submit]');
+function fallo(){av.innerHTML='No se ha podido enviar. Escríbenos'+(f.dataset.wa?' por <a href="'+f.dataset.wa+'" rel="noopener">WhatsApp</a> o':'')+' a <a href="mailto:rumbonortemultiservicios@gmail.com">rumbonortemultiservicios@gmail.com</a>.';bt.disabled=false;bt.textContent='Pedir presupuesto'}
+f.addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(f);
+var nombre=(d.get('nombre')||'').trim(),c=(d.get('contacto')||'').trim();
+var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)||/^[+0-9 ().-]{6,}$/.test(c);
+if(!nombre||!ok){av.textContent='Pon tu nombre y un teléfono o correo para contestarte.';return}
+bt.disabled=true;bt.textContent='Enviando…';
+fetch(f.dataset.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sitio:'rumbonorte',nombre:nombre,contacto:c,servicio:d.get('servicio')||'',zona:d.get('zona')||'',mensaje:d.get('mensaje')||'',web:d.get('web')||''})})
+.then(function(r){if(!r.ok)throw 0;f.reset();bt.textContent='Enviado';av.textContent='¡Recibido! Te contestamos muy pronto.';setTimeout(function(){bt.disabled=false;bt.textContent='Pedir presupuesto'},4000)})
+.catch(fallo)});
 })();
 '''
 
 def main():
     (OUT / "assets/js").mkdir(parents=True, exist_ok=True)
     (OUT / "assets/js/rumbonorte.js").write_text(JS)
-    (OUT / "index.html").write_text(inicio().replace('id="form-presupuesto"', f'id="form-presupuesto" data-to="{EMAIL}"'))
+    (OUT / "index.html").write_text(inicio().replace('id="form-presupuesto"', f'id="form-presupuesto" data-api="{API}" data-wa="{WA}"'))
     (OUT / "aviso-legal.html").write_text(legal("aviso-legal", "Aviso legal", AVISO))
     (OUT / "privacidad.html").write_text(legal("privacidad", "Política de privacidad", PRIVACIDAD))
     (OUT / "404.html").write_text(pagina("404", f"Página no encontrada · {MARCA}", "Página no encontrada.",

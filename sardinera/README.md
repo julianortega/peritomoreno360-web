@@ -5,7 +5,7 @@ Colores y tipografías del manual de marca (Brand Identity v3): azul sardinero #
 
 ## Cambiar datos
 Todo está en el bloque `CONFIG` al principio de `tools/build.py`: dominio, teléfono, correo, Instagram, sociedad titular, fecha de apertura, horario y datos del local.
-La carta está en `tools/carta.py` (copiada de Flight Director, marca «La Sardinera», precios de sala).
+La carta sale de `tools/fd_carta_maj.tsv`: la carta de sala del TPV de Majadahonda en Flight Director (categoría, subcategoría, nombre, descripción, precio, orden). `tools/carta.py` la ordena en secciones.
 
 Después: `python3 sardinera/tools/build.py` y sube los cambios.
 
@@ -14,6 +14,7 @@ Después: `python3 sardinera/tools/build.py` y sube los cambios.
 2. Cuando haya dominio: Settings → Domains, y ponerlo en `DOMINIO` (genera canonical y sitemap).
 
 ## Pendiente
-- Horario del local (`HORARIO`) y teléfono definitivo (ahora el provisional).
-- Fotos reales del local y de los platos (de momento la web es tipográfica, sin fotos de banco de imágenes).
-- Dominio propio y correo de contacto público.
+- Teléfono público del local (`TELEFONO`, ahora vacío: se enseña el correo e Instagram).
+- Enlace exacto de la ficha de Google Maps (`MAPS_URL`) cuando esté verificada.
+- Pedidos online (segunda fase): poner `PEDIDOS_ONLINE = True`.
+- Quitar `AVISO` (inauguración 18/12) después de la inauguración.

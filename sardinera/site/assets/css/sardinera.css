@@ -263,3 +263,24 @@ li.pop .add{animation:pop .35s ease}
 .estado>div[hidden]{display:none}
 .sardinas-fiesta{font-size:56px;animation:bob 3s ease-in-out infinite}
 @media (max-width:560px){.hero h1 em{white-space:normal}}
+
+/* Fotos reales del local (14/12/2026) */
+.hero-foto{margin:0;justify-self:center;position:relative;width:min(400px,86vw);transform:rotate(2.5deg)}
+.hero-foto img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);border:8px solid var(--arena);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.hero-foto .sello{position:absolute;left:-28px;bottom:-26px;width:150px;aspect-ratio:1;border-radius:50%;background:var(--rojo);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;transform:rotate(-10deg);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.hero-foto .sello span{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.hero-foto .sello b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1;margin-top:4px}
+.hero .hero-hours{font-size:14px;font-weight:500;letter-spacing:.04em;margin-top:22px;color:#BFD2DE}
+@media (max-width:860px){.hero-foto{width:min(300px,78vw);margin-top:12px}.hero-foto .sello{left:-12px;width:118px}.hero-foto .sello b{font-size:17px}}
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.galeria figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--arena-2)}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.galeria figure:hover img{transform:scale(1.04)}
+.galeria .g-alta{grid-row:span 2}
+.galeria.g3f{grid-template-columns:repeat(3,1fr);grid-auto-rows:260px}
+@media (max-width:860px){.galeria,.galeria.g3f{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.galeria .g-alta{grid-row:span 2}}
+.foto-local{margin:0}
+.foto-local img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.nav-ig{display:inline-flex;color:var(--azul)}
+.nav-ig:hover{color:var(--rojo)}

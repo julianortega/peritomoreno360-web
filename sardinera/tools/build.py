@@ -13,10 +13,10 @@ from carta import CARTA, plato
 # ============================== CONFIG ==============================
 MARCA = "La Sardinera"
 LEMA = "Del norte a la mesa"
-DOMINIO = ""                            # p. ej. "https://www.lasardinera.es" (vacío mientras no haya dominio)
-EMAIL = "info@peritomoreno360.com"      # correo de contacto público (el del grupo)
-TELEFONO = "619 91 59 18"               # provisional hasta tener el del local
-INSTAGRAM = "https://www.instagram.com/lasardinera_sdr/"
+DOMINIO = "https://lasardinera.com"     # dominio de la web (genera canonical y sitemap)
+EMAIL = "info@lasardinera.com"          # correo de contacto público
+TELEFONO = ""                           # teléfono público del local (vacío = no se enseña; nada de móviles personales)
+INSTAGRAM = "https://www.instagram.com/la.sardinera/"
 GRUPO_URL = "https://www.peritomoreno360.com"
 # Titular de la web y de la marca, y quien vende y cobra los pedidos online: siempre Perito Moreno 360 (Julián, 25/11).
 TITULAR = "Perito Moreno 360 S.L."
@@ -26,16 +26,19 @@ DOMICILIO = "Urbanización Las Dalias 9, 39100 Santa Cruz de Bezana (Cantabria)"
 # Los precios, el envío, el mínimo y los códigos postales los vuelve a comprobar el servidor (lib/pedidos-web.ts):
 # si cambias algo aquí, cámbialo también allí.
 PEDIDOS_API = "https://flightdirector.peritomoreno360.com"
-PEDIDOS_ONLINE = True
+PEDIDOS_ONLINE = False                  # segunda fase: de momento la web solo enseña la carta
 DOMICILIO_ON = True                     # reparto con flota externa
 ENVIO = 2.50
 MINIMO_DOMICILIO = 15.0
 CPS = ["28220", "28221", "28222"]
-APERTURA = "2026-12-03"                 # día de apertura (para el aviso y para Google)
-APERTURA_TXT = "3 de diciembre"
+APERTURA = "2026-12-10"                 # día de apertura (para Google)
+APERTURA_TXT = "10 de diciembre"
+# Aviso de la franja roja de arriba (vacío = sin franja).
+AVISO = "Inauguración el viernes 18 de diciembre. ¡Te esperamos en Majadahonda!"
+MAPS_URL = ""                           # enlace de la ficha de Google Maps (vacío = búsqueda por dirección)
 # Horario por días para Google y para la web. Vacío = «Horario muy pronto».
 # Formato: [("Mo","Su","08:00","23:00")] (días de schema.org: Mo Tu We Th Fr Sa Su)
-HORARIO = []
+HORARIO = [("Mo", "Su", "09:00", "23:30")]
 LOCAL = {
     "nombre": "Majadahonda",
     "slug": "majadahonda",
@@ -44,7 +47,7 @@ LOCAL = {
     "localidad": "Majadahonda",
     "zona": "Majadahonda",
     "texto": ("Nuestra primera Sardinera en Madrid, en la avenida de los Reyes Católicos. Barra de pinchos con la tortilla "
-              "de Santander, gildas, conservas del Cantábrico y caña bien tirada, del desayuno a la cena. "
+              "de Santander, gildas, conservas del Cantábrico y caña bien tirada, del desayuno a la cena, con terraza. "
               "También para llevar: tortillas enteras por encargo."),
 }
 PRECIO = "€€"
@@ -73,13 +76,18 @@ def maps_q():
     return (dir_completa() + ", Madrid").replace(" ", "+")
 
 def tel_href():
-    return "tel:+34" + TELEFONO.replace(" ", "")
+    return "tel:+34" + TELEFONO.replace(" ", "") if TELEFONO else (f"mailto:{EMAIL}" if EMAIL else INSTAGRAM)
+
+def maps_url():
+    return MAPS_URL or f"https://www.google.com/maps/search/?api=1&query={maps_q()}"
 
 def contacto_href():
     return f"mailto:{EMAIL}" if EMAIL else tel_href()
 
 def contacto_txt():
-    return f'<a href="mailto:{EMAIL}">{EMAIL}</a> o en el {e(TELEFONO)}' if EMAIL else f'el teléfono <a href="{tel_href()}">{e(TELEFONO)}</a>'
+    if EMAIL and TELEFONO:
+        return f'<a href="mailto:{EMAIL}">{EMAIL}</a> o en el {e(TELEFONO)}'
+    return f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else f'el teléfono <a href="{tel_href()}">{e(TELEFONO)}</a>'
 
 def horario_txt():
     if not HORARIO:
@@ -87,11 +95,13 @@ def horario_txt():
     out = []
     for a, b, h1, h2 in HORARIO:
         dias = DIAS[a] if a == b else f"{DIAS[a]} a {DIAS[b]}"
-        out.append(f"{dias.capitalize()}: {h1}–{h2}")
+        dias = "todos los días" if (a, b) == ("Mo", "Su") else dias
+        out.append(f"{dias.capitalize()}, de {h1} a {h2}")
     return " · ".join(out)
 
 ICON = {
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     "ig": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
 }
 def svg(name, size=20):
@@ -104,7 +114,11 @@ def header(active):
     def a(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{href}"{cur}>{label}</a>'
-    return f'''<div class="topbar">Abrimos en Majadahonda el {APERTURA_TXT}. <a href="/locales/{LOCAL["slug"]}">Dónde estamos →</a></div>
+    top = f'<div class="topbar">{e(AVISO)} <a href="/locales/{LOCAL["slug"]}">Dónde estamos →</a></div>\n' if AVISO else ""
+    accion = ('<a class="btn btn-red" href="/pedir">Pide online</a>' if PEDIDOS_ONLINE else
+              f'<a class="btn btn-red" href="{maps_url()}" target="_blank" rel="noopener">{svg("pin", 18)} Cómo llegar</a>')
+    ig = f'<a class="nav-ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{svg("ig", 22)}</a>' if INSTAGRAM else ""
+    return top + f'''
 <header class="site-header">
 <div class="wrap">
 <a class="brand" href="/" aria-label="{e(MARCA)}, inicio">{brand()}</a>
@@ -115,7 +129,7 @@ def header(active):
 {a("/encargos", "Encargos", "encargos")}
 {a("/nosotros", "Del norte", "nosotros")}
 {a("/franquicias", "Franquicias", "franquicias")}
-<div class="nav-actions"><a class="btn btn-red" href="/pedir">Pide online</a></div>
+<div class="nav-actions">{ig}{accion}</div>
 </nav>
 </div>
 </header>'''
@@ -129,13 +143,13 @@ def footer():
 <div class="foot-brand">
 <a href="/" aria-label="Inicio">{brand(False)}</a>
 <p class="lema">{e(LEMA)}</p>
-<p>{e(dir_completa())}<br><a href="{tel_href()}">{e(TELEFONO)}</a></p>
+<p>{e(dir_completa())}<br>{e(horario_txt())}{f'<br><a href="{tel_href()}">{e(TELEFONO)}</a>' if TELEFONO else ""}</p>
 <div class="social">{ig}</div>
 </div>
 <div class="foot-cols">
-<div><b>Comer</b><a href="/pedir">Pide online</a><a href="/carta">Carta</a><a href="/locales/{LOCAL["slug"]}">Majadahonda</a><a href="/encargos">Para llevar y encargos</a></div>
+<div><b>Comer</b>{'<a href="/pedir">Pide online</a>' if PEDIDOS_ONLINE else ""}<a href="/carta">Carta</a><a href="{maps_url()}" target="_blank" rel="noopener">Google Maps</a><a href="/locales/{LOCAL["slug"]}">Majadahonda</a><a href="/encargos">Para llevar y encargos</a></div>
 <div><b>{e(MARCA)}</b><a href="/nosotros">Del norte</a><a href="/franquicias">Franquicias</a><a href="{contacto_href()}">Contacto</a></div>
-<div><b>Legal</b><a href="/aviso-legal">Aviso legal</a><a href="/condiciones-contratacion">Condiciones de venta</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
+<div><b>Legal</b><a href="/aviso-legal">Aviso legal</a>{'<a href="/condiciones-contratacion">Condiciones de venta</a>' if PEDIDOS_ONLINE else ""}<a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
 </div>
 </div>
 <div class="foot-bottom"><span>© <span data-year>2026</span> {e(MARCA)} · {e(TITULAR)} · {CIF}</span><a href="{GRUPO_URL}" target="_blank" rel="noopener">Una marca de Perito Moreno 360</a></div>
@@ -219,7 +233,7 @@ def subnav(shop=False):
 
 def destacados():
     """Lo más nuestro, para la portada (nombres de la web)."""
-    want = ["Pincho de tortilla con cebolla", "Gilda de anchoa", "Sardinera", "Ración de anchoas", "Ventresca con mantequilla", "Coca de sardinas con queso feta", "Vermut rojo de grifo"]
+    want = ["Tortilla con cebolla", "Gilda de anchoa", "Sardinera", "Ración de anchoas", "Ventresca con mantequilla", "Coca de sardinas con queso feta", "Vermut rojo Bendito"]
     idx = {n: plato(r)[0] for _, n, _, r in items()}
     return "".join(f'<li><span>{e(n)}</span><i></i><b>{eur(idx[n])}</b></li>' for n in want if n in idx)
 
@@ -241,12 +255,16 @@ def org():
 
 def restaurante():
     r = {"@type": "Restaurant", "@id": url(f'locales/{LOCAL["slug"]}#local'), "name": f'{MARCA} {LOCAL["nombre"]}',
-         "url": url(f'locales/{LOCAL["slug"]}'), "image": url("assets/img/og.jpg"), "telephone": "+34 " + TELEFONO,
+         "url": url(f'locales/{LOCAL["slug"]}'), "image": [url("assets/img/og.jpg"), url("assets/img/fotos/terraza.jpg"), url("assets/img/fotos/barra.jpg")],
          "servesCuisine": ["Española", "Tapas", "Cántabra"], "priceRange": PRECIO,
          "address": {"@type": "PostalAddress", "streetAddress": LOCAL["calle"], "postalCode": LOCAL["cp"],
                      "addressLocality": LOCAL["localidad"], "addressRegion": "Comunidad de Madrid", "addressCountry": "ES"},
          "areaServed": LOCAL["zona"], "hasMenu": url("carta"), "acceptsReservations": False, "brand": {"@id": url("#marca")},
-         "foundingDate": APERTURA}
+         "foundingDate": APERTURA, "hasMap": maps_url()}
+    if TELEFONO:
+        r["telephone"] = "+34 " + TELEFONO
+    if EMAIL:
+        r["email"] = EMAIL
     if HORARIO:
         r["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification",
             "dayOfWeek": [f"https://schema.org/{d}" for d in DAYS_EN[ORDEN.index(a):ORDEN.index(b) + 1]],
@@ -292,16 +310,19 @@ def tokens(s):
         "DIRECCION": e(dir_completa()), "MAPS_Q": maps_q(), "HORARIO": e(horario_txt()),
         "APERTURA_TXT": APERTURA_TXT, "LOCAL_TEXTO": e(LOCAL["texto"]), "LOCAL_SLUG": LOCAL["slug"],
         "DOMINIO_O_WEB": DOMINIO.replace("https://", "") if DOMINIO else "esta web", "INSTAGRAM": INSTAGRAM,
+        "MAPS_URL": maps_url(), "AVISO_CORTO": "Inauguración 18/12" if AVISO else "Abierto todos los días",
+        "ENCARGO_TXT": (f'Llámanos al <a href="{tel_href()}">{e(TELEFONO)}</a>' if TELEFONO else
+                        f'Pásate por la barra, escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a> o por <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>'),
     }
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda mo: rep[mo.group(1)], s)
 
 PAGES = {
     # nombre (= ruta; el fichero es src/pages/<nombre>.html, con «locales/x» como «local-x»): (título, descripción, activo)
     "index": (f"{MARCA} · Tortilla de Santander, gildas y conservas en Majadahonda",
-              f"{MARCA}: un poco de norte en Majadahonda. Pinchos de tortilla de Santander, gildas, anchoas y conservas del Cantábrico, vermut y caña. Abrimos el {APERTURA_TXT}.", "home"),
+              f"{MARCA}: un poco de norte en Majadahonda. Pinchos de tortilla de Santander, gildas, anchoas y conservas del Cantábrico, vermut y caña. Todos los días de 9:00 a 23:30 en Reyes Católicos 8.", "home"),
     "carta": (f"Carta · {MARCA} Majadahonda", "La carta de La Sardinera: tortilla de Santander, gildas, anchoas, conservas del Cantábrico, raciones, desayunos, vermut y vinos, con precios.", "carta"),
     f'locales/{LOCAL["slug"]}': (f"Bar de pinchos y tortilla en Majadahonda · {MARCA}",
-              f"{MARCA} Majadahonda, en {LOCAL['calle']}: pinchos de tortilla, gildas, conservas y raciones del norte. Dirección, horario y teléfono.", "local"),
+              f"{MARCA} Majadahonda, en {LOCAL['calle']}: pinchos de tortilla, gildas, conservas y raciones del norte. Dirección, horario y cómo llegar.", "local"),
     "encargos": (f"Tortilla de Santander para llevar · {MARCA}", "Tortilla entera por encargo, pinchos y conservas para llevar desde nuestro local de Majadahonda.", "encargos"),
     "nosotros": (f"Del norte a la mesa · {MARCA}", "Qué es La Sardinera: la barra de pinchos de Santander, con tortilla poco hecha, gildas y conservas del Cantábrico.", "nosotros"),
     "franquicias": (f"Franquicias · {MARCA}", "Abre una Sardinera: un concepto de barra del norte, pequeño y muy afinado, del Grupo Perito Moreno 360.", "franquicias"),
@@ -317,12 +338,15 @@ PAGES = {
 
 def main():
     for name, (title, desc, active) in PAGES.items():
+        if not PEDIDOS_ONLINE and name in ("pedir", "pedido", "condiciones-contratacion"):
+            (OUT / f"{name}.html").unlink(missing_ok=True)
+            continue
         src = SRC / (name.replace("locales/", "local-") + ".html")
         body = tokens(src.read_text())
         dest = OUT / f"{name}.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page(name, body, title, desc, active))
-    pub = ("index", "carta", "pedir", f'locales/{LOCAL["slug"]}', "encargos", "nosotros", "franquicias")
+    pub = ("index", "carta", *(("pedir",) if PEDIDOS_ONLINE else ()), f'locales/{LOCAL["slug"]}', "encargos", "nosotros", "franquicias")
     if DOMINIO:
         urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index' else n}</loc></url>" for n in pub)
         (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

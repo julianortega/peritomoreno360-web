@@ -56,7 +56,7 @@ PRECIO = "€€"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 SRC = ROOT / "src" / "pages"
-FONTS = "https://fonts.googleapis.com/css2?family=Amarante&family=Poppins:wght@300;400;500;600;700&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500&display=swap"
 DIAS = {"Mo": "lunes", "Tu": "martes", "We": "miércoles", "Th": "jueves", "Fr": "viernes", "Sa": "sábado", "Su": "domingo"}
 ORDEN = list(DIAS)
 DAYS_EN = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
@@ -115,7 +115,7 @@ def header(active):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{href}"{cur}>{label}</a>'
     top = f'<div class="topbar">{e(AVISO)} <a href="/locales/{LOCAL["slug"]}">Dónde estamos →</a></div>\n' if AVISO else ""
-    accion = ('<a class="btn btn-red" href="/pedir">Pide online</a>' if PEDIDOS_ONLINE else
+    accion = ('<a class="btn btn-blue" href="/pedir">Pide online</a>' if PEDIDOS_ONLINE else
               f'<a class="btn btn-red" href="{maps_url()}" target="_blank" rel="noopener">{svg("pin", 18)} Cómo llegar</a>')
     ig = f'<a class="nav-ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{svg("ig", 22)}</a>' if INSTAGRAM else ""
     return top + f'''
@@ -136,8 +136,7 @@ def header(active):
 
 def footer():
     ig = f'<a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram de {e(MARCA)}">{svg("ig")}</a>' if INSTAGRAM else ""
-    return f'''<div class="stripes" aria-hidden="true"></div>
-<footer class="site-footer">
+    return f'''<footer class="site-footer">
 <div class="wrap">
 <div class="foot-top">
 <div class="foot-brand">

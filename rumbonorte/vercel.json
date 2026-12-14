@@ -29,6 +29,21 @@
           "value": "SAMEORIGIN"
         }
       ]
+    },
+    {
+      "source": "/verificacion/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/html; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/google7f193e4480ff4698.html",
+      "destination": "/verificacion/google7f193e4480ff4698"
     }
   ]
 }

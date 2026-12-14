@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('cookies-analitica')==='si')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','G-1NFJ8VDT6F');</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-1NFJ8VDT6F"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Política de privacidad · Rumbo Norte Multiservicios</title><meta name="description" content="Política de privacidad de Rumbo Norte Multiservicios."><link rel="canonical" href="https://rumbonortemultiservicios.com/privacidad">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Rumbo Norte Multiservicios"><meta property="og:title" content="Política de privacidad · Rumbo Norte Multiservicios"><meta property="og:description" content="Política de privacidad de Rumbo Norte Multiservicios."><meta property="og:url" content="https://rumbonortemultiservicios.com/privacidad"><meta property="og:image" content="https://rumbonortemultiservicios.com/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1C2B52"><link rel="icon" type="image/png" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <h2>Cuánto tiempo</h2><p>Mientras dure la relación y, después, durante los plazos que exige la ley.</p>
 <h2>Destinatarios</h2><p>No cedemos tus datos a terceros salvo obligación legal o a los profesionales que colaboran en tu trabajo, solo con lo necesario para hacerlo.</p>
 <h2>Tus derechos</h2><p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:rumbonortemultiservicios@gmail.com">rumbonortemultiservicios@gmail.com</a>. Si no quedas conforme, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<h2>Cookies</h2><p>Esta web no usa cookies de seguimiento ni publicidad. Solo carga las fuentes tipográficas de Google Fonts.</p></div></section></main>
+<h2 id="cookies">Cookies</h2><p>Solo si las aceptas en el aviso, usamos cookies de analítica de Google Analytics (Google Ireland Ltd.) para saber de forma agregada cuántas visitas tiene la web, de dónde llegan y qué páginas se ven, y así mejorarla. Son las cookies _ga y _ga_* y duran hasta 2 años. Google puede tratar estos datos fuera del Espacio Económico Europeo con las garantías del Marco de Privacidad de Datos UE-EE. UU. Si las rechazas, no se instalan. No usamos cookies de publicidad. La web también carga las fuentes de Google Fonts, que no instalan cookies.</p><p><button type="button" class="btn btn-linea" data-cookies>Cambiar mis preferencias de cookies</button></p></div></section></main>
 <footer class="pie"><div class="wrap">
 <div><b>RUMBO NORTE MULTISERVICIOS</b><p class="lema">Mantenimiento con buen rumbo</p><p style="margin-top:14px">Manitas y mantenimiento en Madrid y alrededores para viviendas, comunidades, locales y restaurantes. Mano de obra 20 €/h.</p></div>
 <div><b>Servicios</b><ul><li><a href="/manitas-madrid">Manitas</a></li><li><a href="/electricista-madrid">Electricista</a></li><li><a href="/fontanero-madrid">Fontanero</a></li><li><a href="/pintor-madrid">Pintor</a></li><li><a href="/carpintero-madrid">Carpintero</a></li><li><a href="/montaje-muebles-madrid">Montaje de muebles</a></li><li><a href="/aire-acondicionado-madrid">Aire acondicionado</a></li><li><a href="/mantenimiento-comunidades-madrid">Comunidades de vecinos</a></li><li><a href="/mantenimiento-restaurantes-madrid">Restaurantes y hostelería</a></li></ul></div>
@@ -25,5 +25,41 @@
 <div><b>Legal</b><ul><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/privacidad">Privacidad</a></li><li><a href="https://www.peritomoreno360.com" rel="noopener">Grupo Perito Moreno 360</a></li></ul></div>
 <div class="bajo"><span>© 2026 Perito Moreno 360 S.L. · Rumbo Norte Multiservicios</span><span>Precios sin IVA</span></div>
 </div></footer>
+<style>#ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1a1a1a;border:1px solid rgba(0,0,0,.12);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:18px 20px;font:400 15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}#ck p{margin:0 0 12px}#ck a{color:inherit;text-decoration:underline}#ck .ck-b{display:flex;gap:10px;flex-wrap:wrap}#ck button{font:inherit;font-weight:500;border-radius:300px;padding:.6em 1.3em;cursor:pointer;border:1px solid #1a1a1a;background:#fff;color:#1a1a1a}#ck button.ck-si{background:#1a1a1a;color:#fff}</style><script>(function(){
+var K='cookies-analitica',en=(document.documentElement.lang||'').slice(0,2)==='en';
+function lee(){try{return localStorage.getItem(K)}catch(e){return null}}
+function guarda(v){try{localStorage.setItem(K,v)}catch(e){}}
+function ev(n,p){if(window.gtag)gtag('event',n,p||{})}
+function cierra(){var b=document.getElementById('ck');if(b)b.remove()}
+function muestra(){
+  if(document.getElementById('ck'))return;
+  var b=document.createElement('div');b.id='ck';b.setAttribute('role','dialog');b.setAttribute('aria-label',en?'Cookies':'Aviso de cookies');
+  b.innerHTML='<p>'+(en?'We use analytics cookies (Google Analytics) to see how the site is used and improve it, only if you accept. ':'Usamos cookies de analítica (Google Analytics) para saber cómo se usa la web y mejorarla, solo si las aceptas. ')+
+    '<a href="/privacidad#cookies">'+(en?'More information':'Más información')+'</a></p><div class="ck-b"><button type="button" class="ck-si">'+(en?'Accept':'Aceptar')+'</button><button type="button" class="ck-no">'+(en?'Reject':'Rechazar')+'</button></div>';
+  document.body.appendChild(b);
+  b.querySelector('.ck-si').onclick=function(){guarda('si');if(window.gtag)gtag('consent','update',{analytics_storage:'granted'});cierra()};
+  b.querySelector('.ck-no').onclick=function(){guarda('no');if(window.gtag)gtag('consent','update',{analytics_storage:'denied'});cierra()};
+}
+if(!lee())muestra();
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('[data-cookies]');if(c){e.preventDefault();muestra();return}
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+  if(h.indexOf('tel:')===0)ev('click_telefono',{link_url:h});
+  else if(/wa\.me|api\.whatsapp\.com/.test(h))ev('click_whatsapp',{link_url:h});
+});
+// Formularios y pedidos: se mira la respuesta de las llamadas a Flight Director.
+var P='ga-pedido';
+if(window.fetch){var f0=window.fetch;window.fetch=function(u,o){var p=f0.apply(this,arguments);try{
+  var url=String(u&&u.url||u),post=o&&String(o.method||'').toUpperCase()==='POST';
+  if(post&&/\/api\/(web-contacto|contacto)\b/.test(url))p.then(function(r){if(r.ok)ev('generate_lead',{form:url.split('/api/')[1]})}).catch(function(){});
+  if(post&&/\/api\/pedidos-web\b/.test(url))p.then(function(r){if(!r.ok)return;r.clone().json().then(function(j){
+    var v=Number(j.total)||0,t=((j.url||'').match(/pedido-web\/([a-f0-9]+)/)||[])[1]||'';
+    try{localStorage.setItem(P,JSON.stringify({v:v,t:t}))}catch(e){}
+    ev('begin_checkout',{currency:'EUR',value:v})}).catch(function(){})}).catch(function(){});
+}catch(e){}return p}}
+// Vuelta del pago con ?r=ok: compra hecha (una sola vez por pedido).
+try{var q=new URLSearchParams(location.search);if(q.get('r')==='ok'){var d=JSON.parse(localStorage.getItem(P)||'null');
+  if(d){localStorage.removeItem(P);ev('purchase',{transaction_id:d.t||q.get('t')||String(Date.now()),currency:'EUR',value:d.v})}}}catch(e){}
+})();</script>
 <script src="/assets/js/rumbonorte.js?v=63e8d20a74" defer></script>
 </body></html>

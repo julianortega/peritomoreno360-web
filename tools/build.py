@@ -7,6 +7,8 @@ Edita el contenido en src/pages/ y la cabecera, el pie o el formulario aquí.
 import pathlib, sys, re, html as _html, datetime, hashlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import en as EN
+from analitica import cabeza as _ga_cabeza, aviso as _ga_aviso
+GA_ID = "G-DW196EPBN0"   # Google Analytics 4 (Marketing 14/12/2026), con aviso de cookies
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
@@ -269,6 +271,7 @@ def page(slug, title, desc, active, fonts, body, form=None, lang="es"):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
+{_ga_cabeza(GA_ID)}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -299,6 +302,7 @@ def page(slug, title, desc, active, fonts, body, form=None, lang="es"):
 {form_html}
 </main>
 {foot}
+{_ga_aviso("/cookies")}
 <script src="/assets/js/main.js?v={_ver("assets/js/main.js")}" defer></script>
 </body>
 </html>

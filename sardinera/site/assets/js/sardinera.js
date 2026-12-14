@@ -119,7 +119,7 @@
     ev.preventDefault();
     var f = new FormData(form), estado = pinta(), fallo = '';
     var lineas = Object.keys(cesta).filter(function (id) { return precio(items[id]) !== null; }).map(function (id) { return { id: id, cantidad: cesta[id] }; });
-    if (!C.online) fallo = 'Los pedidos online empiezan muy pronto. Mientras, llámanos.';
+    if (!C.online) fallo = 'Los pedidos online empiezan muy pronto. Mientras, ven a vernos.';
     else if (!lineas.length) fallo = 'Tu pedido está vacío.';
     else if (!String(f.get('nombre')).trim()) fallo = 'Pon tu nombre.';
     else if (String(f.get('telefono')).replace(/\D/g, '').length < 9) fallo = 'Pon un teléfono para avisarte.';
@@ -138,7 +138,7 @@
       if (!d || !d.url) throw new Error((d && d.error) || 'No hemos podido hacer el pedido.');
       location.href = d.url + (metodo === 'bizum' ? '?metodo=bizum' : '');
     }).catch(function (e) {
-      err.hidden = false; err.textContent = e.message && e.message !== 'Failed to fetch' ? e.message : 'No hemos podido conectar. Inténtalo otra vez o llámanos.';
+      err.hidden = false; err.textContent = e.message && e.message !== 'Failed to fetch' ? e.message : 'No hemos podido conectar. Inténtalo otra vez.';
       btns.forEach(function (b) { b.disabled = false; });
     });
   });

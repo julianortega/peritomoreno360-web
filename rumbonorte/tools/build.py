@@ -4,7 +4,9 @@
 Uso:  python3 rumbonorte/tools/build.py
 Para cambiar dominio, correo, teléfono o tarifas, toca solo el bloque CONFIG y vuelve a ejecutar.
 """
-import pathlib, hashlib, json, html as _h
+import pathlib, sys, hashlib, json, html as _h
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import contenido as C
 
 # ============================== CONFIG ==============================
 MARCA = "Rumbo Norte Multiservicios"
@@ -19,6 +21,8 @@ GRUPO_URL = "https://www.peritomoreno360.com"
 HORA = "20 €"
 DESPLAZAMIENTO = "20 €"
 PREVENTIVO = "49 €"
+ZONA = "Madrid y alrededores"
+FECHA = "2026-12-14"   # fecha de publicación de guías y lastmod del sitemap
 API = "https://flightdirector.peritomoreno360.com/api/web-contacto"   # envía el formulario al Gmail de Rumbo Norte
 # ====================================================================
 
@@ -44,31 +48,37 @@ ICO = {
     "brillo": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
     "nieve": '<path d="M12 2v20M4 7l16 10M20 7L4 17"/>',
     "candado": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    "caja": '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    "edificio": '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/>',
+    "olla": '<path d="M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M2 10h20M9 6c0-1 1-2 3-2s3 1 3 2"/>',
 }
 
 def cabecera(activa=""):
     return f'''<header class="cab"><div class="wrap">
 <a class="marca" href="/" aria-label="{e(MARCA)}, inicio"><img src="/assets/img/timon.png" alt="" width="40" height="40"><span><b>RUMBO NORTE</b><small>MULTISERVICIOS</small></span></a>
 <button class="menu-btn" aria-label="Menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-<nav class="nav" id="nav"><a href="/#servicios">Servicios</a><a href="/#clientes">Para quién</a><a href="/#como">Cómo trabajamos</a><a href="/#tarifas">Tarifas</a><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></nav>
+<nav class="nav" id="nav"><a href="/#servicios">Servicios</a><a href="/zonas">Zonas</a><a href="/guias">Guías</a><a href="/#tarifas">Tarifas</a><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></nav>
 </div></header>'''
 
 def pie():
     tel = f'<li><a href="tel:+34{TELEFONO.replace(" ","")}">{e(TELEFONO)}</a></li>' if TELEFONO else ""
+    serv = "".join(f'<li><a href="/{x["slug"]}">{e(x["card"])}</a></li>' for x in C.SERVICIOS)
     return f'''<footer class="pie"><div class="wrap">
-<div><b>RUMBO NORTE MULTISERVICIOS</b><p class="lema">{e(LEMA)}</p><p style="margin-top:14px">Mantenimiento y reparaciones para viviendas, comunidades, locales y empresas en Santander y Madrid.</p></div>
-<div><b>Contacto</b><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{tel}<li>Santander · Madrid</li></ul></div>
+<div><b>RUMBO NORTE MULTISERVICIOS</b><p class="lema">{e(LEMA)}</p><p style="margin-top:14px">Manitas y mantenimiento en Madrid y alrededores para viviendas, comunidades, locales y restaurantes. Mano de obra {HORA}/h.</p></div>
+<div><b>Servicios</b><ul>{serv}</ul></div>
+<div><b>Contacto</b><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{tel}<li><a href="/zonas">{ZONA}</a></li><li><a href="/guias">Guías</a></li></ul></div>
 <div><b>Legal</b><ul><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/privacidad">Privacidad</a></li><li><a href="{GRUPO_URL}" rel="noopener">Grupo Perito Moreno 360</a></li></ul></div>
 <div class="bajo"><span>© 2026 {e(TITULAR)} · {e(MARCA)}</span><span>Precios sin IVA</span></div>
 </div></footer>'''
 
-def pagina(slug, titulo, desc, cuerpo, schema=None):
+def pagina(slug, titulo, desc, cuerpo, schema=None, og="website"):
     url = DOMINIO + ("/" if slug == "index" else "/" + slug)
-    ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
+    lista = schema if isinstance(schema, list) else ([schema] if schema else [])
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lista)
     return f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{e(MARCA)}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{DOMINIO}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{og}"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="{e(MARCA)}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{DOMINIO}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1C2B52"><link rel="icon" type="image/png" href="/assets/img/favicon.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/assets/css/rumbonorte.css?v={ver('assets/css/rumbonorte.css')}">{ld}
@@ -80,17 +90,6 @@ def pagina(slug, titulo, desc, cuerpo, schema=None):
 </body></html>
 '''
 
-SERVICIOS = [
-    ("casa", "Mantenimiento general", "Viviendas, comunidades y locales a punto todo el año, con revisiones y un contacto fijo."),
-    ("llave", "Reparaciones y trabajos puntuales", "Ese arreglo que llevas semanas aplazando: lo valoramos y lo hacemos."),
-    ("rayo", "Electricidad", "Puntos de luz, enchufes, cuadros, averías y cambio a LED."),
-    ("gota", "Fontanería", "Fugas, grifos, sanitarios, desatascos y calentadores."),
-    ("rodillo", "Pintura y acabados", "Paredes, techos, repasos y remates, con el espacio abierto o cerrado."),
-    ("sierra", "Carpintería y montaje de mobiliario", "Puertas, estanterías, ajustes a medida y montaje de muebles."),
-    ("brillo", "Limpieza y acondicionamiento", "Limpiezas a fondo, fin de obra y puesta a punto de espacios."),
-    ("nieve", "Climatización y frío", "Aire acondicionado, extracción y cámaras frigoríficas."),
-    ("candado", "Cerrajería", "Apertura y cambio de cerraduras, bombines y amaestramientos."),
-]
 CLIENTES = [
     ("Viviendas", "Arreglos, reformas pequeñas y mantenimiento para que tu casa esté siempre bien."),
     ("Comunidades de vecinos", "Portales, escaleras, garajes y zonas comunes, con un contacto fijo para el administrador."),
@@ -106,35 +105,167 @@ PASOS = [
     ("Parte con fotos", "Te enviamos qué se ha hecho, con fotos del antes y el después, y la factura."),
 ]
 
+TEL_E164 = "+34" + TELEFONO.replace(" ", "")
+AREAS = [{"@type": "City", "name": "Madrid"}] + [{"@type": "City", "name": z} for z in C.ZONAS_ALREDEDOR]
+
+def negocio():
+    return {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": DOMINIO + "/#negocio",
+            "name": MARCA, "slogan": LEMA, "url": DOMINIO + "/", "email": EMAIL, "telephone": TEL_E164,
+            "image": DOMINIO + "/assets/img/og.jpg", "logo": DOMINIO + "/assets/img/logo.png",
+            "areaServed": AREAS, "priceRange": "Mano de obra 20 €/h + IVA, desplazamiento 20 € + IVA",
+            "currenciesAccepted": "EUR",
+            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios", "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": x["h1"], "url": f"{DOMINIO}/{x['slug']}"}} for x in C.SERVICIOS]},
+            "parentOrganization": {"@type": "Organization", "name": "Perito Moreno 360", "legalName": TITULAR, "url": GRUPO_URL}}
+
+def migas(items):
+    """items: [(nombre, ruta)] después de Inicio."""
+    todo = [("Inicio", "/")] + items
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": DOMINIO + r} for i, (n, r) in enumerate(todo)]}
+
+def migas_html(items):
+    todo = [("Inicio", "/")] + items
+    partes = [f'<a href="{r}">{e(n)}</a>' for n, r in todo[:-1]] + [f'<span aria-current="page">{e(todo[-1][0])}</span>']
+    return '<nav class="migas" aria-label="Estás en">' + ' <span aria-hidden="true">/</span> '.join(partes) + '</nav>'
+
+def faq_schema(faq):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+
+def faq_html(faq):
+    return '<div class="faq">' + "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq) + '</div>'
+
+def precios_html():
+    return (f'<div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila">'
+            f'<div><strong>{HORA}</strong><small>mano de obra / hora*</small></div><div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento por visita*</small></div></div>'
+            f'<p>En el diagnóstico solo se cobra el desplazamiento. Materiales aparte, siempre con precio cerrado antes de empezar.</p>'
+            f'<p class="ast">*Precios sin IVA (21 % no incluido).</p></div>')
+
+def cta(texto="Cuéntanos qué necesitas y te damos el precio antes de empezar."):
+    wa = f'<a class="btn btn-linea" href="{WA}" rel="noopener">WhatsApp {e(TELEFONO)}</a>' if WA else ""
+    return f'<section class="sec cta-fin"><div class="wrap"><h2>Pide presupuesto sin compromiso.</h2><p class="lead">{e(texto)}</p><div class="btns"><a class="btn btn-azul" href="/#presupuesto">Pedir presupuesto</a>{wa}</div></div></section>'
+
+def pasos_html():
+    return "".join(f'<li><b>{e(t)}</b><span>{e(d)}</span></li>' for t, d in PASOS)
+
+def guia_por_slug(slug):
+    return next(g for g in C.GUIAS if g["slug"] == slug)
+
+def servicio(x):
+    bloques = "".join(f'<h2>{e(h)}</h2>' + "".join(f'<p>{e(t)}</p>' for t in ps) for h, ps in x["bloques"])
+    incluye = "".join(f"<li>{e(i)}</li>" for i in x["incluye"])
+    otros = "".join(f'<li><a href="/{o["slug"]}">{e(o["h1"])}</a></li>' for o in C.SERVICIOS if o["slug"] != x["slug"])
+    guia = ""
+    if x.get("guia"):
+        g = guia_por_slug(x["guia"])
+        guia = f'<div class="aside-guia"><span class="eyebrow">Guía</span><p><a href="/guias/{g["slug"]}">{e(g["titulo"])}</a></p></div>'
+    cuerpo = f'''
+<section class="hero hero-serv"><div class="wrap">
+<div>{migas_html([(x["h1"], "/" + x["slug"])])}<span class="eyebrow">{e(ZONA)}</span>
+<h1>{e(x["h1"])}</h1>
+<p class="lead">{e(x["lead"])}</p>
+<div class="btns"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a>{f'<a class="btn btn-linea" href="{WA}" rel="noopener">WhatsApp</a>' if WA else ""}</div>
+<div class="zonas"><span>Mano de obra {HORA}/h*</span><span>Desplazamiento {DESPLAZAMIENTO}*</span><span>*Sin IVA</span></div></div>
+<div class="hero-ico">{ico(ICO[x["icono"]])}</div>
+</div></section>
+
+<section class="sec"><div class="wrap dos-texto">
+<article class="texto">{bloques}
+<h2>Qué incluye</h2><ul class="incluye">{incluye}</ul>
+<h2>Cómo trabajamos</h2><ol class="pasos pasos-v">{pasos_html()}</ol>
+<h2>Dónde trabajamos</h2><p>En todos los distritos de Madrid capital y en {", ".join(C.ZONAS_ALREDEDOR[:-1])} y {C.ZONAS_ALREDEDOR[-1]}. <a href="/zonas">Ver todas las zonas</a>.</p>
+</article>
+<aside class="lateral"><h2 class="h-lat">Precio</h2>{precios_html()}{guia}<div class="otros"><span class="eyebrow">Otros servicios</span><ul>{otros}</ul></div></aside>
+</div></section>
+
+<section class="sec alt"><div class="wrap"><div class="sec-cab"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que más nos preguntan.</h2></div>{faq_html(x["faq"])}</div></section>
+{cta()}'''
+    sch = [{"@context": "https://schema.org", "@type": "Service", "name": x["h1"], "serviceType": x["card"], "description": x["desc"],
+            "url": f'{DOMINIO}/{x["slug"]}', "provider": {"@id": DOMINIO + "/#negocio"}, "areaServed": AREAS,
+            "offers": {"@type": "Offer", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 20, "priceCurrency": "EUR", "unitText": "hora", "valueAddedTaxIncluded": False}}},
+           faq_schema(x["faq"]), migas([(x["h1"], "/" + x["slug"])]), negocio()]
+    return pagina(x["slug"], x["title"], x["desc"], cuerpo, sch)
+
+def zonas():
+    mad = "".join(f"<li>{e(z)}</li>" for z in C.ZONAS_MADRID)
+    alr = "".join(f"<li>{e(z)}</li>" for z in C.ZONAS_ALREDEDOR)
+    serv = "".join(f'<li><a href="/{x["slug"]}">{e(x["h1"])}</a></li>' for x in C.SERVICIOS)
+    cuerpo = f'''
+<section class="legal"><div class="wrap">{migas_html([("Zonas", "/zonas")])}
+<h1>Zonas donde trabajamos</h1>
+<p class="lead">Hacemos trabajos de manitas y mantenimiento en todo Madrid capital y en los municipios del noroeste. Si estás en otra zona cercana, pregúntanos: muchas veces también llegamos.</p>
+<h2>Madrid capital: los 21 distritos</h2><ul class="cols">{mad}</ul>
+<h2>Alrededores de Madrid</h2><ul class="cols">{alr}</ul>
+<p>El desplazamiento cuesta {DESPLAZAMIENTO} por visita en todas estas zonas, y la mano de obra {HORA} la hora (precios sin IVA). Si juntas varios arreglos en la misma visita, pagas un solo desplazamiento.</p>
+<h2>Servicios en todas las zonas</h2><ul class="cols">{serv}</ul>
+<p style="margin-top:28px"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></p>
+</div></section>'''
+    return pagina("zonas", "Zonas donde trabajamos: Madrid y alrededores | Rumbo Norte",
+                  "Manitas y mantenimiento en los 21 distritos de Madrid y en Majadahonda, Pozuelo de Alarcón, Las Rozas y Boadilla del Monte. Desplazamiento 20 € sin IVA.",
+                  cuerpo, [migas([("Zonas", "/zonas")]), negocio()])
+
+def guias_hub():
+    items = "".join(f'<a class="tarjeta enl" href="/guias/{g["slug"]}"><h3>{e(g["titulo"])}</h3><p>{e(g["desc"])}</p><span class="mas">Leer guía →</span></a>' for g in C.GUIAS)
+    cuerpo = f'''
+<section class="legal"><div class="wrap ancho">{migas_html([("Guías", "/guias")])}
+<h1>Guías de mantenimiento</h1>
+<p class="lead" style="margin-bottom:36px">Consejos prácticos de lo que vemos cada día arreglando casas, comunidades y restaurantes en Madrid.</p>
+<div class="rejilla">{items}</div>
+</div></section>'''
+    return pagina("guias", "Guías de mantenimiento y reparaciones | Rumbo Norte",
+                  "Guías prácticas: cuánto cuesta un manitas en Madrid, checklist de mantenimiento de un restaurante y qué hacer si salta el diferencial.",
+                  cuerpo, [migas([("Guías", "/guias")])])
+
+def guia(g):
+    ruta = "/guias/" + g["slug"]
+    secs = "".join(f'<h2>{e(h)}</h2>' + "".join(f'<p>{e(t)}</p>' for t in ps) for h, ps in g["secciones"])
+    rel = [x for x in C.SERVICIOS if x.get("guia") == g["slug"]] or [C.SERVICIOS[0]]
+    rel_html = "".join(f'<li><a href="/{x["slug"]}">{e(x["h1"])}</a></li>' for x in rel)
+    otras = "".join(f'<li><a href="/guias/{o["slug"]}">{e(o["titulo"])}</a></li>' for o in C.GUIAS if o["slug"] != g["slug"])
+    cuerpo = f'''
+<section class="legal"><div class="wrap">{migas_html([("Guías", "/guias"), (g["titulo"], ruta)])}
+<article class="texto"><h1>{e(g["titulo"])}</h1><p class="lead">{e(g["intro"])}</p>{secs}
+<div class="transp" style="margin-top:40px"><span class="eyebrow">¿Lo hacemos nosotros?</span><p style="margin-top:8px">Mano de obra {HORA}/h y desplazamiento {DESPLAZAMIENTO}, sin IVA (21 % no incluido). Precio cerrado antes de empezar.</p><p style="margin-top:14px"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></p></div>
+<h2>Te puede interesar</h2><ul>{rel_html}{otras}</ul></article>
+</div></section>'''
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"], "description": g["desc"],
+           "datePublished": FECHA, "dateModified": FECHA, "inLanguage": "es", "mainEntityOfPage": DOMINIO + ruta,
+           "image": DOMINIO + "/assets/img/og.jpg",
+           "author": {"@type": "Organization", "name": MARCA, "url": DOMINIO + "/"},
+           "publisher": {"@type": "Organization", "name": MARCA, "logo": {"@type": "ImageObject", "url": DOMINIO + "/assets/img/logo.png"}}}
+    return pagina("guias/" + g["slug"], g["title"], g["desc"], cuerpo, [art, migas([("Guías", "/guias"), (g["titulo"], ruta)])], og="article")
+
 def inicio():
-    serv = "".join(f'<div class="tarjeta">{ico(ICO[i])}<h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, t, d in SERVICIOS)
+    serv = "".join(f'<a class="tarjeta enl" href="/{x["slug"]}">{ico(ICO[x["icono"]])}<h3>{e(x["h1"])}</h3><p>{e(x["lead"])}</p><span class="mas">Ver precios y detalles →</span></a>' for x in C.SERVICIOS)
     cli = "".join(f'<div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CLIENTES)
     pasos = "".join(f'<li><b>{e(t)}</b><span>{e(d)}</span></li>' for t, d in PASOS)
-    opts = "".join(f"<option>{e(t)}</option>" for _, t, _ in SERVICIOS) + "<option>Plan de mantenimiento preventivo</option><option>Otro</option>"
+    opts = "".join(f"<option>{e(x['card'])}</option>" for x in C.SERVICIOS) + "<option>Limpieza</option><option>Cerrajería</option><option>Plan de mantenimiento preventivo</option><option>Otro</option>"
     tel = f' o al <a href="tel:+34{TELEFONO.replace(" ","")}">{e(TELEFONO)}</a>' if TELEFONO else ""
     datos_tel = (f'<div><span class="eyebrow">Teléfono y WhatsApp</span><br><a href="tel:+34{TELEFONO.replace(" ","")}">{e(TELEFONO)}</a> · '
                  f'<a href="https://wa.me/34{TELEFONO.replace(" ","")}" rel="noopener">WhatsApp</a></div>') if TELEFONO else ""
     cuerpo = f'''
 <section class="hero"><div class="wrap">
-<div><span class="eyebrow">Santander · Madrid</span>
-<h1>Mantenimiento con <em>buen rumbo</em>.</h1>
+<div><span class="eyebrow">Manitas y mantenimiento en Madrid</span>
+<h1>Manitas y mantenimiento en Madrid, con <em>buen rumbo</em>.</h1>
 <p class="lead">Mantenimiento y reparaciones para viviendas, comunidades, locales y empresas. Electricidad, fontanería, pintura, carpintería y todo lo que haga falta, con un solo contacto y tarifas claras.</p>
 <div class="btns"><a class="btn btn-azul" href="#presupuesto">Pide presupuesto</a><a class="btn btn-linea" href="#servicios">Ver servicios</a></div>
 <div class="zonas"><span>Mano de obra {HORA}/h</span><span>Desplazamiento {DESPLAZAMIENTO}</span><span>Diagnóstico: solo el desplazamiento</span></div></div>
-<div class="hero-img"><img src="/assets/img/santander.jpg" alt="Grúa de piedra del puerto de Santander al atardecer" width="1340" height="420" fetchpriority="high"></div>
+<div class="hero-img"><img src="/assets/img/norte.webp" alt="Grúa de piedra al atardecer, la imagen de Rumbo Norte" width="1340" height="420" fetchpriority="high"></div>
 </div></section>
 
 <section class="sec alt" id="servicios"><div class="wrap">
 <div class="sec-cab"><span class="eyebrow">Servicios</span><h2>Un equipo para todo.</h2><p class="lead">Nuestros técnicos cubren los oficios del día a día. Si algo necesita un especialista, lo coordinamos nosotros y tú sigues teniendo un solo contacto.</p></div>
 <div class="rejilla">{serv}</div>
+<p class="muted" style="margin-top:28px">También limpiezas a fondo y de fin de obra, y cerrajería. Pregúntanos por cualquier otro trabajo.</p>
 </div></section>
 
 <section class="sec" id="nosotros"><div class="wrap dos" style="align-items:center;gap:56px">
 <div><span class="eyebrow">Quiénes somos</span><h2 style="margin:12px 0 20px">Con el carácter del norte.</h2>
 <p class="lead" style="margin-bottom:18px">Seriedad, compromiso y trabajo bien hecho. Rumbo Norte nace de mantener nuestros propios restaurantes: sabemos lo que cuesta una avería en mitad del servicio.</p>
-<p class="muted" style="margin-bottom:14px">Trabajamos con equipos propios y colaboradores de confianza, para dar un servicio eficaz, cercano y bien organizado en Santander y en Madrid.</p>
+<p class="muted" style="margin-bottom:14px">Trabajamos con equipos propios y colaboradores de confianza, para dar un servicio eficaz, cercano y bien organizado en Madrid y alrededores.</p>
 <p class="muted">Cuidamos las instalaciones antes de que fallen y respondemos rápido cuando algo se rompe. Y siempre con el precio por delante, antes de tocar nada.</p></div>
-<div class="hero-img" style="aspect-ratio:4/3"><img src="/assets/img/acabados.jpg" alt="Barra con azulejo azul, zócalo pintado y suelo de madera en un local que mantenemos" loading="lazy" width="1200" height="750"></div>
+<div class="hero-img" style="aspect-ratio:4/3"><img src="/assets/img/acabados.webp" alt="Barra con azulejo azul, zócalo pintado y suelo de madera en un local que mantenemos" loading="lazy" width="1200" height="750"></div>
 </div></section>
 
 <section class="sec alt" id="clientes"><div class="wrap">
@@ -151,7 +282,7 @@ def inicio():
 </div>
 </div></section>
 
-<div class="banda"><img src="/assets/img/santander.jpg" alt="" loading="lazy" width="1340" height="420"><div class="cita"><div class="wrap"><p>Tarifas claras y sin sorpresas. Precio cerrado antes de empezar.</p></div></div></div>
+<div class="banda"><img src="/assets/img/norte.webp" alt="" loading="lazy" width="1340" height="420"><div class="cita"><div class="wrap"><p>Tarifas claras y sin sorpresas. Precio cerrado antes de empezar.</p></div></div></div>
 
 <section class="sec alt" id="tarifas"><div class="wrap">
 <div class="sec-cab"><span class="eyebrow">Tarifas</span><h2>Claras desde el principio.</h2></div>
@@ -168,25 +299,19 @@ def inicio():
 <div><span class="eyebrow">Presupuesto</span><h2 style="margin:12px 0 20px">Cuéntanos qué necesitas.</h2>
 <p class="lead">Te respondemos con el precio antes de empezar. Escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a>{tel}.</p>
 <div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila"><div><strong>{HORA}</strong><small>mano de obra / hora*</small></div><div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento*</small></div></div><p>En el diagnóstico solo se cobra el desplazamiento.</p><p class="ast">*Precios sin IVA (21 % no incluido).</p></div>
-<div class="datos">{datos_tel}<div><span class="eyebrow">Correo</span><br><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><span class="eyebrow">Zonas</span><br>Santander y Madrid</div></div></div>
+<div class="datos">{datos_tel}<div><span class="eyebrow">Correo</span><br><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><span class="eyebrow">Zonas</span><br><a href="/zonas">Madrid y alrededores</a></div></div></div>
 <form id="form-presupuesto" novalidate>
 <div class="campos"><label>Nombre<input name="nombre" autocomplete="name" required></label><label>Teléfono o correo<input name="contacto" autocomplete="tel" inputmode="email" required placeholder="Para poder contestarte"></label></div>
-<div class="campos"><label>Servicio (opcional)<select name="servicio"><option value="">Elige si quieres</option>{opts}</select></label><label>Zona (opcional)<select name="zona"><option value="">Elige si quieres</option><option>Madrid</option><option>Santander</option></select></label></div>
+<div class="campos"><label>Servicio (opcional)<select name="servicio"><option value="">Elige si quieres</option>{opts}</select></label><label>Zona (opcional)<select name="zona"><option value="">Elige si quieres</option><option>Madrid capital</option><option>Alrededores de Madrid</option></select></label></div>
 <label>¿Qué necesitas? (opcional)<textarea name="mensaje" placeholder="Cuéntanos el trabajo y cuándo te viene bien."></textarea></label>
 <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div><button class="btn btn-azul" type="submit">Pedir presupuesto</button></div>
 <p class="aviso-form" id="aviso-form" role="status">Te contestamos lo antes posible. Al enviar aceptas la <a href="/privacidad">política de privacidad</a>.</p>
 </form>
 </div></section>'''
-    schema = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": MARCA, "slogan": LEMA,
-              "url": DOMINIO + "/", "email": EMAIL, "image": DOMINIO + "/assets/img/og.jpg", "logo": DOMINIO + "/assets/img/logo.png",
-              "areaServed": [{"@type": "City", "name": "Santander"}, {"@type": "City", "name": "Madrid"}], "priceRange": "€€",
-              "parentOrganization": {"@type": "Organization", "name": TITULAR, "url": GRUPO_URL}}
-    if TELEFONO:
-        schema["telephone"] = "+34" + TELEFONO.replace(" ", "")
-    return pagina("index", f"{MARCA} · Mantenimiento y reparaciones en Santander y Madrid",
-                  "Mantenimiento y reparaciones para viviendas, comunidades, locales y empresas en Santander y Madrid: electricidad, fontanería, pintura, carpintería y limpieza. Mano de obra 20 €/h.",
-                  cuerpo, schema)
+    return pagina("index", "Manitas y mantenimiento en Madrid | 20 €/h | Rumbo Norte",
+                  "Manitas, electricista, fontanero, pintor y mantenimiento de comunidades y restaurantes en Madrid y alrededores. 20 €/h sin IVA y presupuesto cerrado antes de empezar.",
+                  cuerpo, [negocio(), migas([])])
 
 def legal(slug, titulo, html):
     return pagina(slug, f"{titulo} · {MARCA}", f"{titulo} de {MARCA}.", f'<section class="legal"><div class="wrap"><h1>{titulo}</h1>{html}</div></section>')
@@ -232,7 +357,16 @@ def main():
     (OUT / "privacidad.html").write_text(legal("privacidad", "Política de privacidad", PRIVACIDAD))
     (OUT / "404.html").write_text(pagina("404", f"Página no encontrada · {MARCA}", "Página no encontrada.",
         '<section class="legal"><div class="wrap"><h1>Aquí no hay nada.</h1><p>La página que buscas no existe.</p><p style="margin-top:24px"><a class="btn btn-azul" href="/">Volver al inicio</a></p></div></section>'))
-    urls = "".join(f"<url><loc>{DOMINIO}{u}</loc></url>" for u in ["/", "/aviso-legal", "/privacidad"])
+    (OUT / "guias").mkdir(exist_ok=True)
+    rutas = ["/", "/zonas", "/guias"]
+    for x in C.SERVICIOS:
+        (OUT / f'{x["slug"]}.html').write_text(servicio(x)); rutas.append("/" + x["slug"])
+    (OUT / "zonas.html").write_text(zonas())
+    (OUT / "guias.html").write_text(guias_hub())
+    for g in C.GUIAS:
+        (OUT / "guias" / f'{g["slug"]}.html').write_text(guia(g)); rutas.append("/guias/" + g["slug"])
+    rutas += ["/aviso-legal", "/privacidad"]
+    urls = "".join(f"<url><loc>{DOMINIO}{u}</loc><lastmod>{FECHA}</lastmod></url>" for u in rutas)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMINIO}/sitemap.xml\n")
     print("ok")

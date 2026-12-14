@@ -101,3 +101,28 @@ textarea{min-height:130px;resize:vertical}
 .transp strong{display:block;font-weight:400;font-size:2rem;letter-spacing:-.04em;line-height:1.1}
 .transp small{color:var(--gris);font-size:.88rem}
 .transp p{color:var(--gris);font-size:.92rem}.transp .ast{font-size:.82rem;margin-top:4px}
+/* páginas de servicio, zonas y guías */
+.tarjeta.enl{text-decoration:none;display:block;transition:border-color .2s,transform .2s}.tarjeta.enl:hover{border-color:var(--oro);transform:translateY(-2px)}
+.tarjeta .mas{display:inline-block;margin-top:14px;font-size:.92rem;color:var(--marino);font-weight:400}
+.migas{font-size:.86rem;color:var(--gris);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px}.migas a{text-decoration:none}.migas a:hover{color:var(--oro)}
+.hero-serv{padding:56px 0 40px}.hero-serv h1{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-top:12px}
+.hero-ico{display:flex;justify-content:center}.hero-ico .ico{width:200px;height:200px;border-radius:50%;background:var(--oro-claro)}.hero-ico .ico svg{width:96px;height:96px}
+.dos-texto{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;align-items:start}
+.texto h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:40px 0 14px}.texto h2:first-child{margin-top:0}
+.texto p{color:var(--gris);margin-bottom:14px}.texto ul{color:var(--gris);padding-left:1.2em}.texto li{margin-bottom:6px}
+.incluye{list-style:none;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.incluye li{position:relative;padding-left:26px}.incluye li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:7px;border-left:2px solid var(--oro);border-bottom:2px solid var(--oro);transform:rotate(-45deg)}
+.pasos-v{grid-template-columns:1fr 1fr!important;gap:22px}
+.lateral{position:sticky;top:96px;display:grid;gap:24px}.lateral .transp{margin-top:0}.h-lat{font-size:1.3rem}
+.aside-guia,.otros{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:22px}
+.aside-guia p{margin-top:8px}.aside-guia a{color:var(--marino)}
+.otros ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:.95rem}.otros a{text-decoration:none}.otros a:hover{color:var(--oro)}
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:#fff;border-radius:16px;padding:18px 22px}.faq summary{cursor:pointer;font-weight:400;font-size:1.05rem;list-style:none;position:relative;padding-right:28px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:-2px;font-size:1.4rem;color:var(--oro)}
+.faq details[open] summary::after{content:"–"}.faq details p{color:var(--gris);margin-top:10px}
+.cta-fin{text-align:center}.cta-fin .lead{margin:14px auto 26px}.cta-fin .btns{justify-content:center}
+.cols{columns:3;column-gap:32px;padding-left:1.1em}.legal .wrap.ancho{max-width:var(--max)}
+.pie .wrap{grid-template-columns:1.3fr 1fr 1fr 1fr}
+@media (max-width:960px){.dos-texto{grid-template-columns:1fr}.lateral{position:static}.hero-ico{display:none}.pie .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.incluye,.pasos-v{grid-template-columns:1fr!important}.cols{columns:2}.pie .wrap{grid-template-columns:1fr}}

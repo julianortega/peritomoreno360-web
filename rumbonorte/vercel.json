@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "site",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "headers": [
     {
@@ -29,21 +29,28 @@
           "value": "SAMEORIGIN"
         }
       ]
-    },
-    {
-      "source": "/verificacion/(.*)",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/html; charset=utf-8"
-        }
-      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/google7f193e4480ff4698.html",
-      "destination": "/verificacion/google7f193e4480ff4698"
+      "source": "/:slug([a-z0-9-]+)",
+      "destination": "/:slug.html"
+    },
+    {
+      "source": "/guias/:slug([a-z0-9-]+)",
+      "destination": "/guias/:slug.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:slug((?!google)[a-z0-9-]+)\\.html",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/guias/:slug([a-z0-9-]+)\\.html",
+      "destination": "/guias/:slug",
+      "permanent": true
     }
   ]
 }

@@ -11,7 +11,7 @@ MARCA = "Rumbo Norte Multiservicios"
 LEMA = "Mantenimiento con buen rumbo"
 DOMINIO = "https://rumbonortemultiservicios.com"
 EMAIL = "rumbonortemultiservicios@gmail.com"
-TELEFONO = ""          # vacío = no se enseña (Julián lo confirmará)
+TELEFONO = "619 915 818"   # Julián 14/12: su móvil, como en el folleto
 TITULAR = "Perito Moreno 360 S.L."
 CIF = "B-21797493"
 DOMICILIO = "Urbanización Las Dalias 9, 39100 Santa Cruz de Bezana (Cantabria)"
@@ -98,7 +98,7 @@ CLIENTES = [
     ("Naves y almacenes", "Iluminación, puertas, cuadros eléctricos y reparaciones en espacios grandes."),
 ]
 PASOS = [
-    ("Nos cuentas", "Por correo o con el formulario. Si puedes, mándanos una foto de lo que pasa."),
+    ("Nos cuentas", "Por teléfono, WhatsApp, correo o con el formulario. Si puedes, mándanos una foto de lo que pasa."),
     ("Diagnóstico", "Vamos a verlo y solo cobramos el desplazamiento. Precio cerrado antes de empezar."),
     ("Lo arreglamos", "Cuando mejor te venga, también fuera del horario de apertura."),
     ("Parte con fotos", "Te enviamos qué se ha hecho, con fotos del antes y el después, y la factura."),
@@ -110,6 +110,8 @@ def inicio():
     pasos = "".join(f'<li><b>{e(t)}</b><span>{e(d)}</span></li>' for t, d in PASOS)
     opts = "".join(f"<option>{e(t)}</option>" for _, t, _ in SERVICIOS) + "<option>Plan de mantenimiento preventivo</option><option>Otro</option>"
     tel = f' o al <a href="tel:+34{TELEFONO.replace(" ","")}">{e(TELEFONO)}</a>' if TELEFONO else ""
+    datos_tel = (f'<div><span class="eyebrow">Teléfono y WhatsApp</span><br><a href="tel:+34{TELEFONO.replace(" ","")}">{e(TELEFONO)}</a> · '
+                 f'<a href="https://wa.me/34{TELEFONO.replace(" ","")}" rel="noopener">WhatsApp</a></div>') if TELEFONO else ""
     cuerpo = f'''
 <section class="hero"><div class="wrap">
 <div><span class="eyebrow">Santander · Madrid</span>
@@ -127,9 +129,10 @@ def inicio():
 
 <section class="sec" id="nosotros"><div class="wrap dos" style="align-items:center;gap:56px">
 <div><span class="eyebrow">Quiénes somos</span><h2 style="margin:12px 0 20px">Con el carácter del norte.</h2>
-<p class="lead">Seriedad, compromiso y trabajo bien hecho. Rumbo Norte nace de mantener nuestros propios restaurantes: sabemos lo que cuesta una avería en mitad del servicio.</p></div>
-<div><p class="muted" style="margin-bottom:16px">Trabajamos con equipos propios y colaboradores de confianza, para dar un servicio eficaz, cercano y bien organizado en Santander y en Madrid.</p>
+<p class="lead" style="margin-bottom:18px">Seriedad, compromiso y trabajo bien hecho. Rumbo Norte nace de mantener nuestros propios restaurantes: sabemos lo que cuesta una avería en mitad del servicio.</p>
+<p class="muted" style="margin-bottom:14px">Trabajamos con equipos propios y colaboradores de confianza, para dar un servicio eficaz, cercano y bien organizado en Santander y en Madrid.</p>
 <p class="muted">Cuidamos las instalaciones antes de que fallen y respondemos rápido cuando algo se rompe. Y siempre con el precio por delante, antes de tocar nada.</p></div>
+<div class="hero-img" style="aspect-ratio:4/3"><img src="/assets/img/acabados.jpg" alt="Barra con azulejo azul, zócalo pintado y suelo de madera en un local que mantenemos" loading="lazy" width="1200" height="750"></div>
 </div></section>
 
 <section class="sec alt" id="clientes"><div class="wrap">
@@ -162,7 +165,7 @@ def inicio():
 <section class="sec contacto" id="presupuesto"><div class="wrap">
 <div><span class="eyebrow">Presupuesto</span><h2 style="margin:12px 0 20px">Cuéntanos qué necesitas.</h2>
 <p class="lead">Te respondemos con el precio antes de empezar. Escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a>{tel}.</p>
-<div class="datos"><div><span class="eyebrow">Correo</span><br><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><span class="eyebrow">Zonas</span><br>Santander y Madrid</div></div></div>
+<div class="datos">{datos_tel}<div><span class="eyebrow">Correo</span><br><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><span class="eyebrow">Zonas</span><br>Santander y Madrid</div></div></div>
 <form id="form-presupuesto" novalidate>
 <div class="campos"><label>Nombre<input name="nombre" autocomplete="name" required></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel"></label></div>
 <div class="campos"><label>Correo<input name="email" type="email" autocomplete="email" required></label><label>Zona<select name="zona"><option>Madrid</option><option>Santander</option></select></label></div>

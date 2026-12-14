@@ -26,8 +26,8 @@ DOMICILIO = "Urbanización Las Dalias 9, 39100 Santa Cruz de Bezana (Cantabria)"
 # Los precios, el envío, el mínimo y los códigos postales los vuelve a comprobar el servidor (lib/pedidos-web.ts):
 # si cambias algo aquí, cámbialo también allí.
 PEDIDOS_API = "https://flightdirector.peritomoreno360.com"
-PEDIDOS_ONLINE = False                  # segunda fase: de momento la web solo enseña la carta
-DOMICILIO_ON = True                     # reparto con flota externa
+PEDIDOS_ONLINE = True                   # /pedir: para recoger en Majadahonda, pago con el TPV virtual de siempre
+DOMICILIO_ON = False                    # a domicilio, cuando haya flota externa (cámbialo también en lib/pedidos-web.ts)
 ENVIO = 2.50
 MINIMO_DOMICILIO = 15.0
 CPS = ["28220", "28221", "28222"]
@@ -214,7 +214,7 @@ def carta_html(shop=False):
                     continue
                 attrs = f' data-id="{pid}" data-sala="{sala:.2f}" data-dom="{"" if dom is None else f"{dom:.2f}"}"' if shop else ""
                 btn = f'<button class="add" type="button" aria-label="Añadir {e(n)}">+</button>' if shop else ""
-                only = '<em class="only">Solo para recoger</em>' if shop and dom is None else ""
+                only = '<em class="only">Solo para recoger</em>' if shop and DOMICILIO_ON and dom is None else ""
                 rows.append(f'<li{attrs}><div><h4>{e(n)}</h4>{f"<p>{e(d)}</p>" if d else ""}{only}</div><span class="p">{eur(sala)}</span>{btn}</li>')
             if not rows:
                 continue
@@ -326,8 +326,8 @@ PAGES = {
     "encargos": (f"Tortilla de Santander para llevar · {MARCA}", "Tortilla entera por encargo, pinchos y conservas para llevar desde nuestro local de Majadahonda.", "encargos"),
     "nosotros": (f"Del norte a la mesa · {MARCA}", "Qué es La Sardinera: la barra de pinchos de Santander, con tortilla poco hecha, gildas y conservas del Cantábrico.", "nosotros"),
     "franquicias": (f"Franquicias · {MARCA}", "Abre una Sardinera: un concepto de barra del norte, pequeño y muy afinado, del Grupo Perito Moreno 360.", "franquicias"),
-    "pedir": (f"Pide online · Tortilla y pinchos a domicilio en Majadahonda · {MARCA}",
-              f"Pide online a {MARCA}: tortilla de Santander, gildas, conservas y raciones a domicilio en Majadahonda o para recoger. Pago seguro con tarjeta o Bizum.", "pedir"),
+    "pedir": (f"Pide online · Tortilla y pinchos para recoger en Majadahonda · {MARCA}",
+              f"Pide online a {MARCA}: tortilla de Santander, gildas, conservas y raciones para recoger en Majadahonda. Pago seguro con tarjeta o Bizum.", "pedir"),
     "pedido": (f"Tu pedido · {MARCA}", "Estado de tu pedido.", ""),
     "condiciones-contratacion": (f"Condiciones de venta online · {MARCA}", "Condiciones de los pedidos online: precios, pago, entrega y cancelaciones.", ""),
     "aviso-legal": (f"Aviso legal · {MARCA}", "Aviso legal.", ""),

@@ -15,7 +15,7 @@ Uso en cada build:  from analitica import cabeza, aviso
 """
 
 # Clave pública del proyecto de PostHog (empieza por phc_; va dentro de la web, no es secreta).
-POSTHOG_CLAVE = ""
+POSTHOG_CLAVE = "phc_miHwNbe24UvDWC9pZf9DfuHwk8NBKRqQBcUPFngtGXv7"
 
 
 def cabeza(id_medicion):

@@ -71,6 +71,7 @@ def pie():
 <div><b>Servicios</b><ul>{serv}</ul></div>
 <div><b>Contacto</b><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{tel}<li><a href="/zonas">{ZONA}</a></li><li><a href="/guias">Guías</a></li></ul></div>
 <div><b>Legal</b><ul><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/privacidad">Privacidad</a></li><li><a href="{GRUPO_URL}" rel="noopener">Grupo Perito Moreno 360</a></li></ul></div>
+<div class="foot-grupo" style="grid-column:1/-1;margin-top:14px;font-size:13px;opacity:.85">Grupo Perito Moreno 360: <a href="https://www.bestialburritosytacos.com/">Bestial Burritos &amp; Tacos</a> · <a href="https://lasardinera.com/">La Sardinera</a> · <a href="https://www.peritomoreno360.com/">Perito Moreno 360</a></div>
 <div class="bajo"><span>© 2026 {e(TITULAR)} · {e(MARCA)}</span><span>Precios sin IVA</span></div>
 </div></footer>'''
 

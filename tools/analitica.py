@@ -6,10 +6,17 @@
 - Eventos: begin_checkout y purchase (pedidos web de Bestial y La Sardinera, valor en EUR que devuelve
   Flight Director), generate_lead (formularios de contacto) y click_telefono / click_whatsapp.
 
+- PostHog (Julián 15/12/2026): mismo consentimiento. Solo se carga tras «Aceptar» (nube EU), con embudo de pedido,
+  clics y grabación de sesión con TODOS los campos tapados. Sin clave (POSTHOG_CLAVE vacía) no hace nada.
+
 Uso en cada build:  from analitica import cabeza, aviso
     cabeza("G-XXXX")  → va dentro de <head>, lo antes posible
     aviso(politica)   → va justo antes de </body>; politica = enlace a la política de cookies
 """
+
+# Clave pública del proyecto de PostHog (empieza por phc_; va dentro de la web, no es secreta).
+POSTHOG_CLAVE = "phc_miHwNbe24UvDWC9pZf9DfuHwk8NBKRqQBcUPFngtGXv7"
+
 
 def cabeza(id_medicion):
     return (
@@ -33,20 +40,31 @@ _CSS = (
 
 _JS = r"""(function(){
 var K='cookies-analitica',en=(document.documentElement.lang||'').slice(0,2)==='en';
+var Q=[],PH='__PH__';
+// Texto del aviso: con PostHog, el que dio Legal (15/12) nombrando la grabación anónima.
+var T_ES=PH?'Usamos cookies propias y de terceros (Google Analytics y PostHog) para medir el uso de la web y mejorarla, incluida la grabación anónima de la navegación con los datos que escribes ocultos. Solo se activan si pulsas «Aceptar». ':'Usamos cookies de analítica (Google Analytics) para saber cómo se usa la web y mejorarla, solo si las aceptas. ',
+    T_EN=PH?'We use our own and third-party cookies (Google Analytics and PostHog) to measure how the site is used and improve it, including an anonymous recording of your visit with anything you type hidden. They are only turned on if you press “Accept”. ':'We use analytics cookies (Google Analytics) to see how the site is used and improve it, only if you accept. ';
+// PostHog: solo con «Aceptar». Nube EU; sin perfiles de persona; grabación con todos los campos tapados.
+function ph(){if(!PH||window.__fdPh)return;window.__fdPh=1;var s=document.createElement('script');s.async=1;s.crossOrigin='anonymous';
+  s.src='https://eu-assets.i.posthog.com/static/array.js';s.onload=function(){if(!window.posthog||!posthog.init)return;
+  posthog.init(PH,{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',person_profiles:'identified_only',
+    capture_pageview:true,capture_pageleave:true,autocapture:true,disable_surveys:true,
+    session_recording:{maskAllInputs:true,maskTextSelector:/\/pedido(\.html)?$/.test(location.pathname)?'*':'[data-privado]'}});
+  posthog.register({web:location.hostname.replace(/^www\./,'')});while(Q.length){var x=Q.shift();posthog.capture(x[0],x[1])}};document.head.appendChild(s)}
 function lee(){try{return localStorage.getItem(K)}catch(e){return null}}
 function guarda(v){try{localStorage.setItem(K,v)}catch(e){}}
-function ev(n,p){if(window.gtag)gtag('event',n,p||{})}
+function ev(n,p){if(window.gtag)gtag('event',n,p||{});try{if(window.posthog&&posthog.__loaded)posthog.capture(n,p||{});else if(PH&&lee()==='si')Q.push([n,p||{}])}catch(e){}}
 function cierra(){var b=document.getElementById('ck');if(b)b.remove()}
 function muestra(){
   if(document.getElementById('ck'))return;
   var b=document.createElement('div');b.id='ck';b.setAttribute('role','dialog');b.setAttribute('aria-label',en?'Cookies':'Aviso de cookies');
-  b.innerHTML='<p>'+(en?'We use analytics cookies (Google Analytics) to see how the site is used and improve it, only if you accept. ':'Usamos cookies de analítica (Google Analytics) para saber cómo se usa la web y mejorarla, solo si las aceptas. ')+
+  b.innerHTML='<p>'+(en?T_EN:T_ES)+
     '<a href="__POLITICA__">'+(en?'More information':'Más información')+'</a></p><div class="ck-b"><button type="button" class="ck-si">'+(en?'Accept':'Aceptar')+'</button><button type="button" class="ck-no">'+(en?'Reject':'Rechazar')+'</button></div>';
   document.body.appendChild(b);
-  b.querySelector('.ck-si').onclick=function(){guarda('si');if(window.gtag)gtag('consent','update',{analytics_storage:'granted'});cierra()};
-  b.querySelector('.ck-no').onclick=function(){guarda('no');if(window.gtag)gtag('consent','update',{analytics_storage:'denied'});cierra()};
+  b.querySelector('.ck-si').onclick=function(){guarda('si');if(window.gtag)gtag('consent','update',{analytics_storage:'granted'});ph();cierra()};
+  b.querySelector('.ck-no').onclick=function(){guarda('no');if(window.gtag)gtag('consent','update',{analytics_storage:'denied'});try{if(window.posthog&&posthog.__loaded){posthog.opt_out_capturing();posthog.reset()}}catch(e){}cierra()};
 }
-if(!lee())muestra();
+if(!lee())muestra();else if(lee()==='si')ph();
 document.addEventListener('click',function(e){
   var c=e.target.closest&&e.target.closest('[data-cookies]');if(c){e.preventDefault();muestra();return}
   var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
@@ -70,4 +88,4 @@ try{var q=new URLSearchParams(location.search);if(q.get('r')==='ok'){var d=JSON.
 
 
 def aviso(politica="/cookies"):
-    return f"<style>{_CSS}</style><script>{_JS.replace('__POLITICA__', politica)}</script>"
+    return f"<style>{_CSS}</style><script>{_JS.replace('__POLITICA__', politica).replace('__PH__', POSTHOG_CLAVE)}</script>"

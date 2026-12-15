@@ -52,11 +52,11 @@
   var $ = function (s) { return document.querySelectorAll(s); };
   var form = document.querySelector('[data-checkout]'), err = document.querySelector('[data-err]'), warn = document.querySelector('[data-warn]');
 
-  // Horas: cada 15 min desde dentro de 30 min hasta las 23:30 (el local confirma si no llega).
+  // Horas: cada 15 min desde dentro de 30 min hasta las 23:00, hora de cierre (el local confirma si no llega).
   var sel = document.getElementById('p-hora');
   (function () {
     var d = new Date(Date.now() + 45 * 60000); d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15, 0, 0);
-    var fin = new Date(); fin.setHours(23, 30, 0, 0);
+    var fin = new Date(); fin.setHours(23, 0, 0, 0);
     for (; d <= fin; d = new Date(d.getTime() + 15 * 60000)) {
       var h = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       var o = document.createElement('option'); o.value = h; o.textContent = 'Hoy a las ' + h; sel.appendChild(o);

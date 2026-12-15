@@ -159,6 +159,7 @@ def footer():
 <div><b>Legal</b><a href="/aviso-legal">Aviso legal</a><a href="/condiciones-contratacion">Condiciones de contratación</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
 </div>
 </div>
+<div class="foot-grupo" style="margin-top:14px;font-size:13px;opacity:.85">Grupo Perito Moreno 360: <a href="https://lasardinera.com/">La Sardinera</a> · <a href="https://rumbonortemultiservicios.com/">Rumbo Norte</a> · <a href="https://www.peritomoreno360.com/">Perito Moreno 360</a></div>
 <div class="foot-bottom"><span>© <span data-year>2026</span> {_html.escape(MARCA_COMPLETA)} · {TITULAR} · {CIF}</span><a href="{GRUPO_URL}" target="_blank" rel="noopener">Una marca de Perito Moreno 360</a></div>
 </div>
 </footer>'''

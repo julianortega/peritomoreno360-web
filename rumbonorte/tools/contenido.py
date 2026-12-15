@@ -44,7 +44,7 @@ SERVICIOS = [
     {
         "slug": "electricista-madrid", "icono": "rayo", "card": "Electricista",
         "h1": "Electricista en Madrid",
-        "title": "Electricista en Madrid: averías, enchufes y LED | Rumbo Norte",
+        "title": "Electricista en Madrid: averías y enchufes | Rumbo Norte",
         "desc": "Electricista en Madrid para averías, enchufes, puntos de luz, cuadros y cambio a LED en casas, oficinas y locales. 20 €/h y presupuesto antes de empezar.",
         "lead": "Saltan los plomos, un enchufe que no da corriente, una luz que parpadea o quieres pasar todo a LED. Lo revisamos, te explicamos qué pasa y lo dejamos funcionando.",
         "bloques": [
@@ -71,7 +71,7 @@ SERVICIOS = [
     {
         "slug": "fontanero-madrid", "icono": "gota", "card": "Fontanero",
         "h1": "Fontanero en Madrid",
-        "title": "Fontanero en Madrid: fugas, grifos y desatascos | Rumbo Norte",
+        "title": "Fontanero en Madrid: fugas y desatascos | Rumbo Norte",
         "desc": "Fontanero en Madrid para fugas, goteos, grifos, cisternas, desatascos y calentadores. 20 €/h, desplazamiento 20 € y precio cerrado antes de empezar.",
         "lead": "Un grifo que gotea, una cisterna que no para, un fregadero atascado o una mancha de humedad que crece. Venimos, encontramos el origen y lo arreglamos.",
         "bloques": [
@@ -121,7 +121,7 @@ SERVICIOS = [
     {
         "slug": "carpintero-madrid", "icono": "sierra", "card": "Carpintero",
         "h1": "Carpintero en Madrid",
-        "title": "Carpintero en Madrid: puertas, armarios y ajustes | Rumbo Norte",
+        "title": "Carpintero en Madrid: puertas y armarios | Rumbo Norte",
         "desc": "Carpintero en Madrid para ajustar puertas, cambiar bisagras y manillas, arreglar armarios y cajones y hacer baldas a medida. 20 €/h y presupuesto previo.",
         "lead": "Puertas que rozan o no cierran, cajones que se salen, armarios descolgados o una balda a medida que no encuentras hecha.",
         "bloques": [
@@ -166,7 +166,7 @@ SERVICIOS = [
     {
         "slug": "aire-acondicionado-madrid", "icono": "nieve", "card": "Aire acondicionado",
         "h1": "Aire acondicionado en Madrid: mantenimiento y limpieza",
-        "title": "Mantenimiento y limpieza de aire acondicionado en Madrid | Rumbo Norte",
+        "title": "Limpieza de aire acondicionado en Madrid | Rumbo Norte",
         "desc": "Limpieza y mantenimiento de aire acondicionado en Madrid: filtros, splits, desagües y extracción en casas, oficinas y restaurantes. 20 €/h.",
         "lead": "Un aparato sucio enfría peor, gasta más y huele. Limpiamos filtros y unidades, revisamos el desagüe y te decimos si necesita algo más.",
         "bloques": [
@@ -191,7 +191,7 @@ SERVICIOS = [
     {
         "slug": "mantenimiento-comunidades-madrid", "icono": "edificio", "card": "Comunidades de vecinos",
         "h1": "Mantenimiento de comunidades de vecinos en Madrid",
-        "title": "Mantenimiento de comunidades de vecinos en Madrid | Rumbo Norte",
+        "title": "Mantenimiento de comunidades en Madrid | Rumbo Norte",
         "desc": "Mantenimiento de comunidades en Madrid: portales, escaleras, garajes, iluminación y pequeñas reparaciones, con un contacto fijo para el administrador.",
         "lead": "Un solo contacto para el administrador y los vecinos. Revisamos las zonas comunes, arreglamos lo que falla y mandamos un parte con fotos de cada visita.",
         "bloques": [
@@ -216,7 +216,7 @@ SERVICIOS = [
     {
         "slug": "mantenimiento-restaurantes-madrid", "icono": "olla", "card": "Restaurantes y hostelería",
         "h1": "Mantenimiento de restaurantes en Madrid",
-        "title": "Mantenimiento de restaurantes y hostelería en Madrid | Rumbo Norte",
+        "title": "Mantenimiento de restaurantes en Madrid | Rumbo Norte",
         "desc": "Mantenimiento de restaurantes, bares y dark kitchens en Madrid: maquinaria de hostelería, cámaras, extracción, fontanería y aperturas. Sabemos lo que es una avería en servicio.",
         "lead": "Rumbo Norte nace de mantener nuestros propios restaurantes. Sabemos lo que cuesta que falle una plancha un viernes a las nueve, así que cuidamos tu local para que no pase.",
         "bloques": [
@@ -253,7 +253,7 @@ GUIAS = [
     {
         "slug": "precio-manitas-madrid",
         "titulo": "¿Cuánto cuesta un manitas en Madrid?",
-        "title": "¿Cuánto cuesta un manitas en Madrid? Precios por hora y ejemplos",
+        "title": "Precio de un manitas en Madrid: por hora y ejemplos",
         "desc": "Cuánto cuesta un manitas en Madrid: precio por hora, desplazamiento, ejemplos de trabajos y cómo ahorrar juntando arreglos.",
         "intro": "El precio de un manitas depende de tres cosas: la hora de trabajo, el desplazamiento y el material. Te explicamos cómo se calcula y qué cuestan los trabajos más habituales con nuestras tarifas.",
         "secciones": [
@@ -277,7 +277,7 @@ GUIAS = [
     {
         "slug": "checklist-mantenimiento-restaurante",
         "titulo": "Checklist de mantenimiento de un restaurante",
-        "title": "Checklist de mantenimiento de un restaurante: diario, semanal y mensual",
+        "title": "Checklist de mantenimiento de restaurante | Rumbo Norte",
         "desc": "Lista de mantenimiento para restaurantes y dark kitchens: qué revisar cada día, cada semana, cada mes y cada año para evitar averías en servicio.",
         "intro": "La mayoría de averías en cocina se ven venir. Esta es la lista que usamos en nuestros propios locales para que no nos pillen en mitad del servicio.",
         "secciones": [

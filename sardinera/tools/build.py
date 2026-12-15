@@ -42,7 +42,7 @@ AVISO = "Inauguración el viernes 18 de diciembre. ¡Te esperamos en Majadahonda
 MAPS_URL = ""                           # enlace de la ficha de Google Maps (vacío = búsqueda por dirección)
 # Horario por días para Google y para la web. Vacío = «Horario muy pronto».
 # Formato: [("Mo","Su","08:00","23:00")] (días de schema.org: Mo Tu We Th Fr Sa Su)
-HORARIO = [("Mo", "Su", "09:00", "23:30")]
+HORARIO = [("Mo", "Su", "09:00", "23:00")]
 LOCAL = {
     "nombre": "Majadahonda",
     "slug": "majadahonda",
@@ -155,6 +155,7 @@ def footer():
 <div><b>Legal</b><a href="/aviso-legal">Aviso legal</a>{'<a href="/condiciones-contratacion">Condiciones de venta</a>' if PEDIDOS_ONLINE else ""}<a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
 </div>
 </div>
+<div class="foot-grupo" style="margin-top:14px;font-size:13px;opacity:.85">Grupo Perito Moreno 360: <a href="https://www.bestialburritosytacos.com/">Bestial Burritos &amp; Tacos</a> · <a href="https://rumbonortemultiservicios.com/">Rumbo Norte</a> · <a href="https://www.peritomoreno360.com/">Perito Moreno 360</a></div>
 <div class="foot-bottom"><span>© <span data-year>2026</span> {e(MARCA)} · {e(TITULAR)} · {CIF}</span><a href="{GRUPO_URL}" target="_blank" rel="noopener">Una marca de Perito Moreno 360</a></div>
 </div>
 </footer>'''
@@ -324,7 +325,7 @@ def tokens(s):
 PAGES = {
     # nombre (= ruta; el fichero es src/pages/<nombre>.html, con «locales/x» como «local-x»): (título, descripción, activo)
     "index": (f"{MARCA} · Tortilla de Santander, gildas y conservas en Majadahonda",
-              f"{MARCA}: un poco de norte en Majadahonda. Pinchos de tortilla de Santander, gildas, anchoas y conservas del Cantábrico, vermut y caña. Todos los días de 9:00 a 23:30 en Reyes Católicos 8.", "home"),
+              f"{MARCA}: un poco de norte en Majadahonda. Pinchos de tortilla de Santander, gildas, anchoas y conservas del Cantábrico, vermut y caña. Todos los días de 9:00 a 23:00 en Reyes Católicos 8.", "home"),
     "carta": (f"Carta · {MARCA} Majadahonda", "La carta de La Sardinera: tortilla de Santander, gildas, anchoas, conservas del Cantábrico, raciones, desayunos, vermut y vinos, con precios.", "carta"),
     f'locales/{LOCAL["slug"]}': (f"Bar de pinchos y tortilla en Majadahonda · {MARCA}",
               f"{MARCA} Majadahonda, en {LOCAL['calle']}: pinchos de tortilla, gildas, conservas y raciones del norte. Dirección, horario y cómo llegar.", "local"),

@@ -471,8 +471,8 @@ def tokens(s):
 
 PAGES = {
     # nombre: (título, descripción, activo, datos para JS)
-    "index": (f"{MARCA_COMPLETA} · Burritos, bowls y tacos en {CIUDAD}",
-              f"Burritos, bowls y tacos recién hechos. Monta el tuyo, pide online sin comisiones o ven a uno de nuestros locales en {CIUDAD}.", "home", None),
+    "index": (f"Burritos de carne en {CIUDAD} · {MARCA_COMPLETA}",
+              f"Burritos de carne en {CIUDAD}: res estofada, cochinita pibil o pollo, recién hechos. Monta el tuyo y pide online sin comisiones o recoge en nuestros locales.", "home", None),
     "carta": (f"Carta de burritos, bowls y tacos · {MARCA_COMPLETA}", f"La carta de {MARCA} en {CIUDAD}: burritos, bowls, tacos, quesadillas, nachos, bebidas y postres con sus precios.", "carta", None),
     "pedir": (f"Burritos a domicilio en {CIUDAD} · Pide online · {MARCA}", f"Monta tu burrito o bowl y pide a domicilio en {CIUDAD} o para recoger, directo y sin comisiones de app.", "medida", "shop"),
     "pago": (f"Tu pedido · {MARCA_COMPLETA}", "Revisa tu pedido y tus datos de entrega.", "", "shop"),

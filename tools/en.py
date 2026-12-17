@@ -137,7 +137,7 @@ PAGES = {
                     ("Franquicias · EN", "Franquicias", "Shall we talk about your franchise?", ASK)),
     "flight-director": ("Flight Director · 360° hospitality management", "Recipe costing, kitchen, team, checklists, purchasing and a live P&L for hospitality businesses.",
                         ("Flight Director · EN", "Flight Director", "Book a Flight Director demo", "Leave us your details and we'll show you Flight Director in 30 minutes on a video call, with your own dishes. If you'd rather start now, <a href=\"/flight-director/empieza\">sign up here</a>.")),
-    "flight-director/empieza": ("Start today with Flight Director · Sign up", "Sign up for Flight Director in two minutes: €75/month per venue, all included. No lock-in. Pay by card or Bizum.", None),
+    "flight-director/empieza": ("Start today with Flight Director · Sign up", "Sign up for Flight Director in two minutes: €49.95/month per venue, all included. No lock-in. Pay by card or Bizum.", None),
     "mi-vestuario": ("Mi Vestuario · The app for your football club", "Call-ups, calendar, attendance, fees, kit, league and rankings for your football club in one app for the board, coaches, players and families.",
                      ("Mi Vestuario · EN", "Mi Vestuario", "Book a Mi Vestuario demo", "Leave us your details and we'll show you Mi Vestuario in 30 minutes on a video call, with your club's teams.")),
     "franquicia-burritos": ("Burrito and taco franchise · Bestial Burritos & Tacos", "Open a Bestial burrito and taco franchise: 100% natural Mexican fast casual, as a dark kitchen, a venue or a flagship. 2% royalty in year one.",

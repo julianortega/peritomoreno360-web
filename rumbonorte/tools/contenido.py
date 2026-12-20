@@ -2,11 +2,11 @@
 
 Cada servicio: slug, palabra clave del H1, title, description, entradilla, bloques (h2 + párrafos o lista),
 qué incluye, FAQ. Todo honesto: nada de reseñas, años de experiencia ni urgencias 24 h que no damos.
-Precios: sin precio por hora en la web (Julián 20/12); 20 € de desplazamiento, sin IVA, y el trabajo con precio cerrado. En el diagnóstico solo se cobra el desplazamiento.
+Precios: sin precio por hora en la web (Julián 20/12); 20 € de desplazamiento y el trabajo con precio cerrado; nada de «IVA no incluido» (Julián 20/12). En el diagnóstico solo se cobra el desplazamiento.
 """
 
 PRECIO_FAQ = ("¿Cuánto cuesta?",
-              "El desplazamiento son 20 € por visita, sin IVA (21 % no incluido), y el trabajo te lo damos con precio cerrado. "
+              "El desplazamiento son 20 € por visita y el trabajo te lo damos con precio cerrado. "
               "Si solo hay que ir a ver qué pasa, únicamente se cobra el desplazamiento. Los materiales van aparte y "
               "siempre te damos el precio cerrado antes de empezar.")
 ZONA_FAQ = ("¿Dónde trabajáis?",
@@ -209,7 +209,7 @@ SERVICIOS = [
                     "Bajantes, desagües y humedades", "Revisiones periódicas con parte y fotos", "Un contacto fijo para el administrador"],
         "faq": [
             ("¿Trabajáis con administradores de fincas?", "Sí. Les damos un contacto fijo, presupuesto previo de cada trabajo y parte con fotos para la comunidad."),
-            ("¿Cuánto cuesta el plan preventivo?", "Desde 49 € al mes, según el tamaño del edificio y la frecuencia de las visitas. Te lo calculamos sin compromiso."),
+            ("¿Cuánto cuesta el plan preventivo?", "Desde 59 € al mes, según el tamaño del edificio y la frecuencia de las visitas. Te lo calculamos sin compromiso."),
             PRECIO_FAQ, ZONA_FAQ,
         ],
     },
@@ -237,7 +237,7 @@ SERVICIOS = [
                     "Fontanería de barra y cocina", "Mantenimiento preventivo de dark kitchens", "Puesta a punto para aperturas"],
         "faq": [
             ("¿Trabajáis fuera del horario de apertura?", "Sí. Para no cortar el servicio, muchos trabajos los hacemos antes de abrir o después de cerrar."),
-            ("¿Tenéis plan de mantenimiento para restaurantes?", "Sí, desde 49 € al mes por local. Incluye revisiones periódicas de maquinaria, cámaras y extracción, con parte y fotos."),
+            ("¿Tenéis plan de mantenimiento para restaurantes?", "Sí, desde 59 € al mes por local. Incluye revisiones periódicas de maquinaria, cámaras y extracción, con parte y fotos."),
             PRECIO_FAQ, ZONA_FAQ,
         ],
         "guia": "checklist-mantenimiento-restaurante",
@@ -258,9 +258,8 @@ GUIAS = [
         "intro": "El precio de un manitas depende de tres cosas: la hora de trabajo, el desplazamiento y el material. Te explicamos cómo se calcula y cómo trabajamos nosotros.",
         "secciones": [
             ("Cómo se calcula el precio", [
-                "La mayoría de manitas cobra por horas más un desplazamiento por visita. En Rumbo Norte el desplazamiento son 20 €, "
-                "sin IVA, y el trabajo te lo damos con precio cerrado antes de empezar. El material va aparte.",
-                "Desconfía de los precios que no dicen si llevan IVA o desplazamiento: la factura final puede ser muy distinta.",
+                "La mayoría de manitas cobra por horas más un desplazamiento por visita. En Rumbo Norte el desplazamiento son 20 € "
+                "y el trabajo te lo damos con precio cerrado antes de empezar. El material va aparte.",
             ]),
             ("Cómo te damos el precio", [
                 "Nos mandas fotos o una descripción del trabajo y te decimos el precio cerrado antes de ir.",

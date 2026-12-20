@@ -23,7 +23,7 @@ DOMICILIO = "Urbanización Las Dalias 9, 39100 Santa Cruz de Bezana (Cantabria)"
 GRUPO_URL = "https://www.peritomoreno360.com"
 HORA = "20 €"
 DESPLAZAMIENTO = "20 €"
-PREVENTIVO = "49 €"
+PREVENTIVO = "59 €"
 ZONA = "Madrid y alrededores"
 FECHA = "2026-12-14"   # fecha de publicación de guías y lastmod del sitemap
 API = "https://flightdirector.peritomoreno360.com/api/web-contacto"   # envía el formulario al Gmail de Rumbo Norte
@@ -72,7 +72,7 @@ def pie():
 <div><b>Contacto</b><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{tel}<li><a href="/zonas">{ZONA}</a></li><li><a href="/guias">Guías</a></li></ul></div>
 <div><b>Legal</b><ul><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/privacidad">Privacidad</a></li><li><a href="{GRUPO_URL}" rel="noopener">Grupo Perito Moreno 360</a></li></ul></div>
 <div class="foot-grupo" style="grid-column:1/-1;margin-top:14px;font-size:13px;opacity:.85">Grupo Perito Moreno 360: <a href="https://www.bestialburritosytacos.com/">Bestial Burritos &amp; Tacos</a> · <a href="https://lasardinera.com/">La Sardinera</a> · <a href="https://www.peritomoreno360.com/">Perito Moreno 360</a></div>
-<div class="bajo"><span>© 2026 {e(TITULAR)} · {e(MARCA)}</span><span>Precios sin IVA</span></div>
+<div class="bajo"><span>© 2026 {e(TITULAR)} · {e(MARCA)}</span></div>
 </div></footer>'''
 
 def pagina(slug, titulo, desc, cuerpo, schema=None, og="website"):
@@ -117,7 +117,7 @@ def negocio():
     return {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": DOMINIO + "/#negocio",
             "name": MARCA, "slogan": LEMA, "url": DOMINIO + "/", "email": EMAIL, "telephone": TEL_E164,
             "image": DOMINIO + "/assets/img/og.jpg", "logo": DOMINIO + "/assets/img/logo.png",
-            "areaServed": AREAS, "priceRange": "Presupuesto cerrado, desplazamiento 20 € + IVA",
+            "areaServed": AREAS, "priceRange": "Presupuesto cerrado, desplazamiento 20 €",
             "currenciesAccepted": "EUR",
             "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios", "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": x["h1"], "url": f"{DOMINIO}/{x['slug']}"}} for x in C.SERVICIOS]},
@@ -143,9 +143,8 @@ def faq_html(faq):
 
 def precios_html():
     return (f'<div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila">'
-            f'<div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento por visita*</small></div><div><strong>Cerrado</strong><small>precio del trabajo, antes de empezar</small></div></div>'
-            f'<p>En el diagnóstico solo se cobra el desplazamiento. Materiales aparte, siempre con precio cerrado antes de empezar.</p>'
-            f'<p class="ast">*Precios sin IVA (21 % no incluido).</p></div>')
+            f'<div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento por visita</small></div><div><strong>Cerrado</strong><small>precio del trabajo, antes de empezar</small></div></div>'
+            f'<p>En el diagnóstico solo se cobra el desplazamiento. Materiales aparte, siempre con precio cerrado antes de empezar.</p></div>')
 
 def cta(texto="Cuéntanos qué necesitas y te damos el precio antes de empezar."):
     wa = f'<a class="btn btn-linea" href="{WA}" rel="noopener">WhatsApp {e(TELEFONO)}</a>' if WA else ""
@@ -171,7 +170,7 @@ def servicio(x):
 <h1>{e(x["h1"])}</h1>
 <p class="lead">{e(x["lead"])}</p>
 <div class="btns"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a>{f'<a class="btn btn-linea" href="{WA}" rel="noopener">WhatsApp</a>' if WA else ""}</div>
-<div class="zonas"><span>Presupuesto cerrado</span><span>Desplazamiento {DESPLAZAMIENTO}*</span><span>*Sin IVA</span></div></div>
+<div class="zonas"><span>Presupuesto cerrado</span><span>Desplazamiento {DESPLAZAMIENTO}</span></div></div>
 <div class="hero-ico">{ico(ICO[x["icono"]])}</div>
 </div></section>
 
@@ -201,12 +200,12 @@ def zonas():
 <p class="lead">Hacemos trabajos de manitas y mantenimiento en todo Madrid capital y en los municipios del noroeste. Si estás en otra zona cercana, pregúntanos: muchas veces también llegamos.</p>
 <h2>Madrid capital: los 21 distritos</h2><ul class="cols">{mad}</ul>
 <h2>Alrededores de Madrid</h2><ul class="cols">{alr}</ul>
-<p>El desplazamiento cuesta {DESPLAZAMIENTO} por visita en todas estas zonas (sin IVA), y el trabajo te lo damos con precio cerrado antes de empezar. Si juntas varios arreglos en la misma visita, pagas un solo desplazamiento.</p>
+<p>El desplazamiento cuesta {DESPLAZAMIENTO} por visita en todas estas zonas, y el trabajo te lo damos con precio cerrado antes de empezar. Si juntas varios arreglos en la misma visita, pagas un solo desplazamiento.</p>
 <h2>Servicios en todas las zonas</h2><ul class="cols">{serv}</ul>
 <p style="margin-top:28px"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></p>
 </div></section>'''
     return pagina("zonas", "Zonas donde trabajamos: Madrid y alrededores | Rumbo Norte",
-                  "Manitas y mantenimiento en los 21 distritos de Madrid y en Majadahonda, Pozuelo de Alarcón, Las Rozas y Boadilla del Monte. Desplazamiento 20 € sin IVA.",
+                  "Manitas y mantenimiento en los 21 distritos de Madrid y en Majadahonda, Pozuelo de Alarcón, Las Rozas y Boadilla del Monte. Desplazamiento 20 €.",
                   cuerpo, [migas([("Zonas", "/zonas")]), negocio()])
 
 def guias_hub():
@@ -230,7 +229,7 @@ def guia(g):
     cuerpo = f'''
 <section class="legal"><div class="wrap">{migas_html([("Guías", "/guias"), (g["titulo"], ruta)])}
 <article class="texto"><h1>{e(g["titulo"])}</h1><p class="lead">{e(g["intro"])}</p>{secs}
-<div class="transp" style="margin-top:40px"><span class="eyebrow">¿Lo hacemos nosotros?</span><p style="margin-top:8px">Desplazamiento {DESPLAZAMIENTO}, sin IVA (21 % no incluido). Precio del trabajo cerrado antes de empezar.</p><p style="margin-top:14px"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></p></div>
+<div class="transp" style="margin-top:40px"><span class="eyebrow">¿Lo hacemos nosotros?</span><p style="margin-top:8px">Desplazamiento {DESPLAZAMIENTO}. Precio del trabajo cerrado antes de empezar.</p><p style="margin-top:14px"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></p></div>
 <h2>Te puede interesar</h2><ul>{rel_html}{otras}</ul></article>
 </div></section>'''
     art = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"], "description": g["desc"],
@@ -292,17 +291,17 @@ def inicio():
 <div class="sec-cab"><span class="eyebrow">Tarifas</span><h2>Claras desde el principio.</h2></div>
 <div class="tarifas">
 <div class="precio dest"><small>Trabajo</small><strong>Cerrado</strong><span>te damos el precio antes de empezar</span></div>
-<div class="precio"><small>Desplazamiento</small><strong>{DESPLAZAMIENTO}</strong><span>por visita*</span></div>
+<div class="precio"><small>Desplazamiento</small><strong>{DESPLAZAMIENTO}</strong><span>por visita</span></div>
 <div class="precio"><small>Diagnóstico</small><strong>{DESPLAZAMIENTO}</strong><span>solo se factura el desplazamiento</span></div>
 <div class="precio"><small>Plan preventivo</small><strong>{PREVENTIVO}</strong><span>desde, al mes por local</span></div>
 </div>
-<p class="nota">*Precios sin IVA (21 % no incluido). Materiales aparte, siempre con presupuesto previo.</p>
+<p class="nota">Materiales aparte, siempre con presupuesto previo.</p>
 </div></section>
 
 <section class="sec contacto" id="presupuesto"><div class="wrap">
 <div><span class="eyebrow">Presupuesto</span><h2 style="margin:12px 0 20px">Cuéntanos qué necesitas.</h2>
 <p class="lead">Te respondemos con el precio antes de empezar. Escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a>{tel}.</p>
-<div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila"><div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento*</small></div><div><strong>Cerrado</strong><small>precio del trabajo</small></div></div><p>En el diagnóstico solo se cobra el desplazamiento.</p><p class="ast">*Precios sin IVA (21 % no incluido).</p></div>
+<div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila"><div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento</small></div><div><strong>Cerrado</strong><small>precio del trabajo</small></div></div><p>En el diagnóstico solo se cobra el desplazamiento.</p></div>
 <div class="datos">{datos_tel}<div><span class="eyebrow">Correo</span><br><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><span class="eyebrow">Zonas</span><br><a href="/zonas">Madrid y alrededores</a></div></div></div>
 <form id="form-presupuesto" novalidate>
 <div class="campos"><label>Nombre<input name="nombre" autocomplete="name" required></label><label>Teléfono o correo<input name="contacto" autocomplete="tel" inputmode="email" required placeholder="Para poder contestarte"></label></div>
@@ -323,7 +322,7 @@ def legal(slug, titulo, html):
 AVISO = f'''<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular de este sitio web.</p>
 <h2>Titular</h2><p>{TITULAR}, con CIF {CIF} y domicilio en {DOMICILIO}. Correo de contacto: <a href="mailto:{EMAIL}">{EMAIL}</a>. «Rumbo Norte Multiservicios» es una marca de {TITULAR}.</p>
 <h2>Uso del sitio</h2><p>El acceso a esta web es gratuito y atribuye la condición de usuario, que se compromete a hacer un uso correcto de la misma conforme a la ley y a este aviso legal.</p>
-<h2>Precios</h2><p>Los precios publicados son orientativos y no incluyen IVA. Cada trabajo se confirma con un presupuesto previo.</p>
+<h2>Precios</h2><p>Los precios publicados son orientativos. Cada trabajo se confirma con un presupuesto previo.</p>
 <h2>Propiedad intelectual</h2><p>Los textos, imágenes, logotipos y diseño de esta web pertenecen a {TITULAR} o se usan con autorización. No se permite su reproducción sin permiso.</p>
 <h2>Responsabilidad</h2><p>{TITULAR} no se hace responsable de los daños derivados de un uso indebido de la web ni de los contenidos de sitios de terceros enlazados.</p>
 <h2>Ley aplicable</h2><p>Este aviso se rige por la legislación española.</p>'''

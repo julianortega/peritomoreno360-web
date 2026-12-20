@@ -2,11 +2,11 @@
 
 Cada servicio: slug, palabra clave del H1, title, description, entradilla, bloques (h2 + párrafos o lista),
 qué incluye, FAQ. Todo honesto: nada de reseñas, años de experiencia ni urgencias 24 h que no damos.
-Precios: 20 €/h de mano de obra y 20 € de desplazamiento, sin IVA. En el diagnóstico solo se cobra el desplazamiento.
+Precios: sin precio por hora en la web (Julián 20/12); 20 € de desplazamiento, sin IVA, y el trabajo con precio cerrado. En el diagnóstico solo se cobra el desplazamiento.
 """
 
 PRECIO_FAQ = ("¿Cuánto cuesta?",
-              "La mano de obra son 20 € la hora y el desplazamiento 20 € por visita, sin IVA (21 % no incluido). "
+              "El desplazamiento son 20 € por visita, sin IVA (21 % no incluido), y el trabajo te lo damos con precio cerrado. "
               "Si solo hay que ir a ver qué pasa, únicamente se cobra el desplazamiento. Los materiales van aparte y "
               "siempre te damos el precio cerrado antes de empezar.")
 ZONA_FAQ = ("¿Dónde trabajáis?",
@@ -17,8 +17,8 @@ SERVICIOS = [
     {
         "slug": "manitas-madrid", "icono": "llave", "card": "Manitas",
         "h1": "Manitas en Madrid",
-        "title": "Manitas en Madrid desde 20 €/h | Rumbo Norte",
-        "desc": "Manitas en Madrid para arreglos de casa, oficina o local: cuadros, estanterías, grifos, puertas, enchufes. 20 €/h, presupuesto previo y sin sorpresas.",
+        "title": "Manitas en Madrid con precio cerrado | Rumbo Norte",
+        "desc": "Manitas en Madrid para arreglos de casa, oficina o local: cuadros, estanterías, grifos, puertas, enchufes. Presupuesto previo y sin sorpresas.",
         "lead": "Esos arreglos pequeños que se van acumulando: colgar, ajustar, cambiar, montar. Un manitas que llega con herramienta, lo deja hecho y te dice el precio antes de empezar.",
         "bloques": [
             ("Qué hace un manitas", [
@@ -45,7 +45,7 @@ SERVICIOS = [
         "slug": "electricista-madrid", "icono": "rayo", "card": "Electricista",
         "h1": "Electricista en Madrid",
         "title": "Electricista en Madrid: averías y enchufes | Rumbo Norte",
-        "desc": "Electricista en Madrid para averías, enchufes, puntos de luz, cuadros y cambio a LED en casas, oficinas y locales. 20 €/h y presupuesto antes de empezar.",
+        "desc": "Electricista en Madrid para averías, enchufes, puntos de luz, cuadros y cambio a LED en casas, oficinas y locales. Presupuesto antes de empezar.",
         "lead": "Saltan los plomos, un enchufe que no da corriente, una luz que parpadea o quieres pasar todo a LED. Lo revisamos, te explicamos qué pasa y lo dejamos funcionando.",
         "bloques": [
             ("Averías y pequeñas instalaciones", [
@@ -72,7 +72,7 @@ SERVICIOS = [
         "slug": "fontanero-madrid", "icono": "gota", "card": "Fontanero",
         "h1": "Fontanero en Madrid",
         "title": "Fontanero en Madrid: fugas y desatascos | Rumbo Norte",
-        "desc": "Fontanero en Madrid para fugas, goteos, grifos, cisternas, desatascos y calentadores. 20 €/h, desplazamiento 20 € y precio cerrado antes de empezar.",
+        "desc": "Fontanero en Madrid para fugas, goteos, grifos, cisternas, desatascos y calentadores. Desplazamiento 20 € y precio cerrado antes de empezar.",
         "lead": "Un grifo que gotea, una cisterna que no para, un fregadero atascado o una mancha de humedad que crece. Venimos, encontramos el origen y lo arreglamos.",
         "bloques": [
             ("Lo que más arreglamos", [
@@ -106,7 +106,7 @@ SERVICIOS = [
                 "En locales y restaurantes podemos pintar fuera del horario de apertura para no cortar el servicio.",
             ]),
             ("Cómo calculamos el precio", [
-                "Lo calculamos por horas (20 €/h) más la pintura. Con las medidas o unas fotos de las paredes te damos el precio "
+                "Depende de los metros, del estado de las paredes y de la pintura. Con las medidas o unas fotos de las paredes te damos el precio "
                 "cerrado antes de empezar, con los días que vamos a tardar.",
             ]),
         ],
@@ -122,7 +122,7 @@ SERVICIOS = [
         "slug": "carpintero-madrid", "icono": "sierra", "card": "Carpintero",
         "h1": "Carpintero en Madrid",
         "title": "Carpintero en Madrid: puertas y armarios | Rumbo Norte",
-        "desc": "Carpintero en Madrid para ajustar puertas, cambiar bisagras y manillas, arreglar armarios y cajones y hacer baldas a medida. 20 €/h y presupuesto previo.",
+        "desc": "Carpintero en Madrid para ajustar puertas, cambiar bisagras y manillas, arreglar armarios y cajones y hacer baldas a medida. Presupuesto previo.",
         "lead": "Puertas que rozan o no cierran, cajones que se salen, armarios descolgados o una balda a medida que no encuentras hecha.",
         "bloques": [
             ("Arreglos de carpintería", [
@@ -142,7 +142,7 @@ SERVICIOS = [
         "slug": "montaje-muebles-madrid", "icono": "caja", "card": "Montaje de muebles",
         "h1": "Montaje de muebles en Madrid",
         "title": "Montaje de muebles en Madrid (IKEA y otros) | Rumbo Norte",
-        "desc": "Montaje de muebles en Madrid: IKEA, Leroy Merlin, Conforama o cualquier tienda. Armarios, camas, cocinas pequeñas y anclaje a pared. 20 €/h.",
+        "desc": "Montaje de muebles en Madrid: IKEA, Leroy Merlin, Conforama o cualquier tienda. Armarios, camas, cocinas pequeñas y anclaje a pared. Precio cerrado.",
         "lead": "Te llegan las cajas y no tienes tiempo ni ganas. Montamos, anclamos a la pared lo que haga falta y nos llevamos los cartones si quieres.",
         "bloques": [
             ("Qué montamos", [
@@ -167,7 +167,7 @@ SERVICIOS = [
         "slug": "aire-acondicionado-madrid", "icono": "nieve", "card": "Aire acondicionado",
         "h1": "Aire acondicionado en Madrid: mantenimiento y limpieza",
         "title": "Limpieza de aire acondicionado en Madrid | Rumbo Norte",
-        "desc": "Limpieza y mantenimiento de aire acondicionado en Madrid: filtros, splits, desagües y extracción en casas, oficinas y restaurantes. 20 €/h.",
+        "desc": "Limpieza y mantenimiento de aire acondicionado en Madrid: filtros, splits, desagües y extracción en casas, oficinas y restaurantes. Precio cerrado.",
         "lead": "Un aparato sucio enfría peor, gasta más y huele. Limpiamos filtros y unidades, revisamos el desagüe y te decimos si necesita algo más.",
         "bloques": [
             ("Mantenimiento de splits y conductos", [
@@ -253,20 +253,19 @@ GUIAS = [
     {
         "slug": "precio-manitas-madrid",
         "titulo": "¿Cuánto cuesta un manitas en Madrid?",
-        "title": "Precio de un manitas en Madrid: por hora y ejemplos",
-        "desc": "Cuánto cuesta un manitas en Madrid: precio por hora, desplazamiento, ejemplos de trabajos y cómo ahorrar juntando arreglos.",
-        "intro": "El precio de un manitas depende de tres cosas: la hora de trabajo, el desplazamiento y el material. Te explicamos cómo se calcula y qué cuestan los trabajos más habituales con nuestras tarifas.",
+        "title": "Precio de un manitas en Madrid: cómo se calcula",
+        "desc": "Cuánto cuesta un manitas en Madrid: de qué depende el precio, el desplazamiento y cómo ahorrar juntando arreglos.",
+        "intro": "El precio de un manitas depende de tres cosas: la hora de trabajo, el desplazamiento y el material. Te explicamos cómo se calcula y cómo trabajamos nosotros.",
         "secciones": [
             ("Cómo se calcula el precio", [
-                "La mayoría de manitas cobra por horas más un desplazamiento por visita. En Rumbo Norte la hora son 20 € y el "
-                "desplazamiento 20 €, sin IVA. El material va aparte y siempre te damos el precio cerrado antes de empezar.",
+                "La mayoría de manitas cobra por horas más un desplazamiento por visita. En Rumbo Norte el desplazamiento son 20 €, "
+                "sin IVA, y el trabajo te lo damos con precio cerrado antes de empezar. El material va aparte.",
                 "Desconfía de los precios que no dicen si llevan IVA o desplazamiento: la factura final puede ser muy distinta.",
             ]),
-            ("Ejemplos con nuestras tarifas", [
-                "Colgar tres cuadros y un espejo, en torno a una hora: 20 € + 20 € de desplazamiento = 40 € + IVA.",
-                "Cambiar un grifo de lavabo, alrededor de una hora: 40 € + IVA, más el grifo.",
-                "Montar un armario grande de dos puertas, entre dos y tres horas: de 60 a 80 € + IVA.",
-                "Son tiempos orientativos: cada caso lo valoramos antes con fotos.",
+            ("Cómo te damos el precio", [
+                "Nos mandas fotos o una descripción del trabajo y te decimos el precio cerrado antes de ir.",
+                "Si hace falta verlo en persona, en esa visita solo se cobra el desplazamiento.",
+                "El precio que te damos es el que pagas: sin horas extra ni sorpresas en la factura.",
             ]),
             ("Cómo ahorrar", [
                 "Junta varios arreglos en la misma visita: pagas un solo desplazamiento. Manda fotos antes, así vamos con el material "

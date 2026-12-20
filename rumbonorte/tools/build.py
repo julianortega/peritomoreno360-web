@@ -67,7 +67,7 @@ def pie():
     tel = f'<li><a href="tel:+34{TELEFONO.replace(" ","")}">{e(TELEFONO)}</a></li>' if TELEFONO else ""
     serv = "".join(f'<li><a href="/{x["slug"]}">{e(x["card"])}</a></li>' for x in C.SERVICIOS)
     return f'''<footer class="pie"><div class="wrap">
-<div><b>RUMBO NORTE MULTISERVICIOS</b><p class="lema">{e(LEMA)}</p><p style="margin-top:14px">Manitas y mantenimiento en Madrid y alrededores para viviendas, comunidades, locales y restaurantes. Mano de obra {HORA}/h.</p></div>
+<div><b>RUMBO NORTE MULTISERVICIOS</b><p class="lema">{e(LEMA)}</p><p style="margin-top:14px">Manitas y mantenimiento en Madrid y alrededores para viviendas, comunidades, locales y restaurantes. Precio cerrado antes de empezar.</p></div>
 <div><b>Servicios</b><ul>{serv}</ul></div>
 <div><b>Contacto</b><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{tel}<li><a href="/zonas">{ZONA}</a></li><li><a href="/guias">Guías</a></li></ul></div>
 <div><b>Legal</b><ul><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/privacidad">Privacidad</a></li><li><a href="{GRUPO_URL}" rel="noopener">Grupo Perito Moreno 360</a></li></ul></div>
@@ -117,7 +117,7 @@ def negocio():
     return {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": DOMINIO + "/#negocio",
             "name": MARCA, "slogan": LEMA, "url": DOMINIO + "/", "email": EMAIL, "telephone": TEL_E164,
             "image": DOMINIO + "/assets/img/og.jpg", "logo": DOMINIO + "/assets/img/logo.png",
-            "areaServed": AREAS, "priceRange": "Mano de obra 20 €/h + IVA, desplazamiento 20 € + IVA",
+            "areaServed": AREAS, "priceRange": "Presupuesto cerrado, desplazamiento 20 € + IVA",
             "currenciesAccepted": "EUR",
             "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios", "itemListElement": [
                 {"@type": "Offer", "itemOffered": {"@type": "Service", "name": x["h1"], "url": f"{DOMINIO}/{x['slug']}"}} for x in C.SERVICIOS]},
@@ -143,7 +143,7 @@ def faq_html(faq):
 
 def precios_html():
     return (f'<div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila">'
-            f'<div><strong>{HORA}</strong><small>mano de obra / hora*</small></div><div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento por visita*</small></div></div>'
+            f'<div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento por visita*</small></div><div><strong>Cerrado</strong><small>precio del trabajo, antes de empezar</small></div></div>'
             f'<p>En el diagnóstico solo se cobra el desplazamiento. Materiales aparte, siempre con precio cerrado antes de empezar.</p>'
             f'<p class="ast">*Precios sin IVA (21 % no incluido).</p></div>')
 
@@ -171,7 +171,7 @@ def servicio(x):
 <h1>{e(x["h1"])}</h1>
 <p class="lead">{e(x["lead"])}</p>
 <div class="btns"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a>{f'<a class="btn btn-linea" href="{WA}" rel="noopener">WhatsApp</a>' if WA else ""}</div>
-<div class="zonas"><span>Mano de obra {HORA}/h*</span><span>Desplazamiento {DESPLAZAMIENTO}*</span><span>*Sin IVA</span></div></div>
+<div class="zonas"><span>Presupuesto cerrado</span><span>Desplazamiento {DESPLAZAMIENTO}*</span><span>*Sin IVA</span></div></div>
 <div class="hero-ico">{ico(ICO[x["icono"]])}</div>
 </div></section>
 
@@ -187,8 +187,7 @@ def servicio(x):
 <section class="sec alt"><div class="wrap"><div class="sec-cab"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que más nos preguntan.</h2></div>{faq_html(x["faq"])}</div></section>
 {cta()}'''
     sch = [{"@context": "https://schema.org", "@type": "Service", "name": x["h1"], "serviceType": x["card"], "description": x["desc"],
-            "url": f'{DOMINIO}/{x["slug"]}', "provider": {"@id": DOMINIO + "/#negocio"}, "areaServed": AREAS,
-            "offers": {"@type": "Offer", "priceCurrency": "EUR", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 20, "priceCurrency": "EUR", "unitText": "hora", "valueAddedTaxIncluded": False}}},
+            "url": f'{DOMINIO}/{x["slug"]}', "provider": {"@id": DOMINIO + "/#negocio"}, "areaServed": AREAS},
            faq_schema(x["faq"]), migas([(x["h1"], "/" + x["slug"])]), negocio()]
     return pagina(x["slug"], x["title"], x["desc"], cuerpo, sch)
 
@@ -202,7 +201,7 @@ def zonas():
 <p class="lead">Hacemos trabajos de manitas y mantenimiento en todo Madrid capital y en los municipios del noroeste. Si estás en otra zona cercana, pregúntanos: muchas veces también llegamos.</p>
 <h2>Madrid capital: los 21 distritos</h2><ul class="cols">{mad}</ul>
 <h2>Alrededores de Madrid</h2><ul class="cols">{alr}</ul>
-<p>El desplazamiento cuesta {DESPLAZAMIENTO} por visita en todas estas zonas, y la mano de obra {HORA} la hora (precios sin IVA). Si juntas varios arreglos en la misma visita, pagas un solo desplazamiento.</p>
+<p>El desplazamiento cuesta {DESPLAZAMIENTO} por visita en todas estas zonas (sin IVA), y el trabajo te lo damos con precio cerrado antes de empezar. Si juntas varios arreglos en la misma visita, pagas un solo desplazamiento.</p>
 <h2>Servicios en todas las zonas</h2><ul class="cols">{serv}</ul>
 <p style="margin-top:28px"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></p>
 </div></section>'''
@@ -231,7 +230,7 @@ def guia(g):
     cuerpo = f'''
 <section class="legal"><div class="wrap">{migas_html([("Guías", "/guias"), (g["titulo"], ruta)])}
 <article class="texto"><h1>{e(g["titulo"])}</h1><p class="lead">{e(g["intro"])}</p>{secs}
-<div class="transp" style="margin-top:40px"><span class="eyebrow">¿Lo hacemos nosotros?</span><p style="margin-top:8px">Mano de obra {HORA}/h y desplazamiento {DESPLAZAMIENTO}, sin IVA (21 % no incluido). Precio cerrado antes de empezar.</p><p style="margin-top:14px"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></p></div>
+<div class="transp" style="margin-top:40px"><span class="eyebrow">¿Lo hacemos nosotros?</span><p style="margin-top:8px">Desplazamiento {DESPLAZAMIENTO}, sin IVA (21 % no incluido). Precio del trabajo cerrado antes de empezar.</p><p style="margin-top:14px"><a class="btn btn-azul" href="/#presupuesto">Pide presupuesto</a></p></div>
 <h2>Te puede interesar</h2><ul>{rel_html}{otras}</ul></article>
 </div></section>'''
     art = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"], "description": g["desc"],
@@ -255,7 +254,7 @@ def inicio():
 <h1>Manitas y mantenimiento en Madrid, con <em>buen rumbo</em>.</h1>
 <p class="lead">Mantenimiento y reparaciones para viviendas, comunidades, locales y empresas. Electricidad, fontanería, pintura, carpintería y todo lo que haga falta, con un solo contacto y tarifas claras.</p>
 <div class="btns"><a class="btn btn-azul" href="#presupuesto">Pide presupuesto</a><a class="btn btn-linea" href="#servicios">Ver servicios</a></div>
-<div class="zonas"><span>Mano de obra {HORA}/h</span><span>Desplazamiento {DESPLAZAMIENTO}</span><span>Diagnóstico: solo el desplazamiento</span></div></div>
+<div class="zonas"><span>Presupuesto cerrado</span><span>Desplazamiento {DESPLAZAMIENTO}</span><span>Diagnóstico: solo el desplazamiento</span></div></div>
 <div class="hero-img"><img src="/assets/img/norte.webp" alt="Grúa de piedra al atardecer, la imagen de Rumbo Norte" width="1340" height="420" fetchpriority="high"></div>
 </div></section>
 
@@ -292,7 +291,7 @@ def inicio():
 <section class="sec alt" id="tarifas"><div class="wrap">
 <div class="sec-cab"><span class="eyebrow">Tarifas</span><h2>Claras desde el principio.</h2></div>
 <div class="tarifas">
-<div class="precio dest"><small>Mano de obra</small><strong>{HORA}</strong><span>por hora*</span></div>
+<div class="precio dest"><small>Trabajo</small><strong>Cerrado</strong><span>te damos el precio antes de empezar</span></div>
 <div class="precio"><small>Desplazamiento</small><strong>{DESPLAZAMIENTO}</strong><span>por visita*</span></div>
 <div class="precio"><small>Diagnóstico</small><strong>{DESPLAZAMIENTO}</strong><span>solo se factura el desplazamiento</span></div>
 <div class="precio"><small>Plan preventivo</small><strong>{PREVENTIVO}</strong><span>desde, al mes por local</span></div>
@@ -303,7 +302,7 @@ def inicio():
 <section class="sec contacto" id="presupuesto"><div class="wrap">
 <div><span class="eyebrow">Presupuesto</span><h2 style="margin:12px 0 20px">Cuéntanos qué necesitas.</h2>
 <p class="lead">Te respondemos con el precio antes de empezar. Escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a>{tel}.</p>
-<div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila"><div><strong>{HORA}</strong><small>mano de obra / hora*</small></div><div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento*</small></div></div><p>En el diagnóstico solo se cobra el desplazamiento.</p><p class="ast">*Precios sin IVA (21 % no incluido).</p></div>
+<div class="transp"><span class="eyebrow">Precios transparentes, siempre</span><div class="transp-fila"><div><strong>{DESPLAZAMIENTO}</strong><small>desplazamiento*</small></div><div><strong>Cerrado</strong><small>precio del trabajo</small></div></div><p>En el diagnóstico solo se cobra el desplazamiento.</p><p class="ast">*Precios sin IVA (21 % no incluido).</p></div>
 <div class="datos">{datos_tel}<div><span class="eyebrow">Correo</span><br><a href="mailto:{EMAIL}">{EMAIL}</a></div><div><span class="eyebrow">Zonas</span><br><a href="/zonas">Madrid y alrededores</a></div></div></div>
 <form id="form-presupuesto" novalidate>
 <div class="campos"><label>Nombre<input name="nombre" autocomplete="name" required></label><label>Teléfono o correo<input name="contacto" autocomplete="tel" inputmode="email" required placeholder="Para poder contestarte"></label></div>
@@ -314,8 +313,8 @@ def inicio():
 <p class="aviso-form" id="aviso-form" role="status">Te contestamos lo antes posible. Al enviar aceptas la <a href="/privacidad">política de privacidad</a>.</p>
 </form>
 </div></section>'''
-    return pagina("index", "Manitas y mantenimiento en Madrid | 20 €/h | Rumbo Norte",
-                  "Manitas, electricista, fontanero, pintor y mantenimiento de comunidades y restaurantes en Madrid y alrededores. 20 €/h sin IVA y presupuesto cerrado antes de empezar.",
+    return pagina("index", "Manitas y mantenimiento en Madrid | Rumbo Norte",
+                  "Manitas, electricista, fontanero, pintor y mantenimiento de comunidades y restaurantes en Madrid y alrededores. Presupuesto cerrado antes de empezar y sin sorpresas.",
                   cuerpo, [negocio(), migas([])])
 
 def legal(slug, titulo, html):

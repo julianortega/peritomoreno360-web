@@ -44,23 +44,28 @@ SERVICIOS = [
     {
         "slug": "electricista-madrid", "icono": "rayo", "card": "Electricista",
         "h1": "Electricista en Madrid",
-        "title": "Electricista en Madrid: averías y enchufes | Rumbo Norte",
-        "desc": "Electricista en Madrid para averías, enchufes, puntos de luz, cuadros y cambio a LED en casas, oficinas y locales. Presupuesto antes de empezar.",
-        "lead": "Saltan los plomos, un enchufe que no da corriente, una luz que parpadea o quieres pasar todo a LED. Lo revisamos, te explicamos qué pasa y lo dejamos funcionando.",
+        "title": "Electricista en Madrid: cuadros y averías | Rumbo Norte",
+        "desc": "Electricista en Madrid: instalación y revisión de cuadros eléctricos, averías, enchufes, puntos de luz y LED en casas, oficinas y locales.",
+        "lead": "Instalamos y revisamos cuadros eléctricos, y arreglamos lo del día a día: saltan los plomos, un enchufe que no da corriente o quieres pasar todo a LED. Te explicamos qué pasa y lo dejamos funcionando.",
         "bloques": [
+            ("Cuadros eléctricos", [
+                "Instalamos cuadros eléctricos nuevos y cambiamos los antiguos: diferenciales, magnetotérmicos, nuevos circuitos "
+                "y ampliaciones cuando el local o la vivienda necesita más potencia o más líneas.",
+                "También hacemos revisiones de cuadros: comprobamos diferenciales y protecciones, apretamos conexiones, buscamos "
+                "calentamientos y rotulamos cada circuito para que sepas qué es cada uno.",
+            ]),
             ("Averías y pequeñas instalaciones", [
                 "Buscamos el origen de las averías: diferencial que salta, circuito sin corriente, mecanismos quemados o empalmes flojos. "
                 "Añadimos o movemos puntos de luz y enchufes, cambiamos mecanismos y colocamos lámparas y focos.",
-                "En locales y oficinas también revisamos cuadros, rotulamos circuitos para que sepas qué es cada uno y cambiamos "
-                "la iluminación a LED, que gasta bastante menos.",
+                "En locales y oficinas también cambiamos la iluminación a LED, que gasta bastante menos.",
             ]),
             ("Seguridad primero", [
                 "Antes de tocar nada cortamos y comprobamos la tensión. Si lo que vemos necesita un boletín o una reforma de la "
                 "instalación, te lo decimos claro y lo coordinamos con un instalador autorizado.",
             ]),
         ],
-        "incluye": ["Averías y diferenciales que saltan", "Enchufes, interruptores y puntos de luz", "Lámparas, focos y tiras LED",
-                    "Revisión y rotulado de cuadros", "Cambio de iluminación a LED", "Extractores y timbres"],
+        "incluye": ["Instalación y cambio de cuadros eléctricos", "Revisión de cuadros y protecciones", "Averías y diferenciales que saltan", "Enchufes, interruptores y puntos de luz", "Lámparas, focos y tiras LED",
+                    "Rotulado de circuitos", "Cambio de iluminación a LED", "Extractores y timbres"],
         "faq": [
             ("Me salta el diferencial, ¿qué hago?", "Desenchufa todo, sube el diferencial y ve enchufando aparato por aparato hasta que salte. Si salta sin nada enchufado, es la instalación: avísanos. Lo tienes explicado en nuestra guía."),
             ("¿Hacéis boletines o certificados?", "Cuando un trabajo lo necesita, lo coordinamos con un instalador autorizado y te lo decimos antes de empezar."),

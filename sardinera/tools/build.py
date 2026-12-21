@@ -151,7 +151,7 @@ def footer():
 </div>
 <div class="foot-cols">
 <div><b>Comer</b>{'<a href="/pedir">Pide online</a>' if PEDIDOS_ONLINE else ""}<a href="/carta">Carta</a><a href="{maps_url()}" target="_blank" rel="noopener">Google Maps</a><a href="/locales/{LOCAL["slug"]}">Majadahonda</a><a href="/encargos">Para llevar y encargos</a></div>
-<div><b>{e(MARCA)}</b><a href="/nosotros">Del norte</a><a href="/franquicias">Franquicias</a><a href="{contacto_href()}">Contacto</a></div>
+<div><b>{e(MARCA)}</b><a href="/nosotros">Del norte</a><a href="/galeria">Fotos</a><a href="/franquicias">Franquicias</a><a href="{contacto_href()}">Contacto</a></div>
 <div><b>Legal</b><a href="/aviso-legal">Aviso legal</a>{'<a href="/condiciones-contratacion">Condiciones de venta</a>' if PEDIDOS_ONLINE else ""}<a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
 </div>
 </div>
@@ -208,6 +208,13 @@ def items():
             for n, d, ref in its:
                 yield sid, n, d, ref
 
+# Fotos reales de plato (inauguración de Majadahonda, 21/12): nombre en la web -> foto de /assets/img/galeria.
+FOTO_PLATO = {"Tortilla con cebolla": "sardinera-maj-54", "Sardinero": "sardinera-maj-59"}
+
+def foto_plato(n):
+    f = FOTO_PLATO.get(n)
+    return (f'<img class="th" src="/assets/img/galeria/min/{f}.webp" alt="{e(n)}" width="120" height="120" loading="lazy">' if f else "")
+
 def carta_html(shop=False):
     out = []
     for sid, title, sub, grupos in CARTA:
@@ -221,7 +228,7 @@ def carta_html(shop=False):
                 attrs = f' data-id="{pid}" data-sala="{sala:.2f}" data-dom="{"" if dom is None else f"{dom:.2f}"}"' if shop else ""
                 btn = f'<button class="add" type="button" aria-label="Añadir {e(n)}">+</button>' if shop else ""
                 only = '<em class="only">Solo para recoger</em>' if shop and DOMICILIO_ON and dom is None else ""
-                rows.append(f'<li{attrs}><div><h4>{e(n)}</h4>{f"<p>{e(d)}</p>" if d else ""}{only}</div><span class="p">{eur(sala)}</span>{btn}</li>')
+                rows.append(f'<li{attrs}>{foto_plato(n)}<div><h4>{e(n)}</h4>{f"<p>{e(d)}</p>" if d else ""}{only}</div><span class="p">{eur(sala)}</span>{btn}</li>')
             if not rows:
                 continue
             h = f'<h3>{e(gname)}</h3>' if gname else ""
@@ -243,6 +250,18 @@ def destacados():
     idx = {n: plato(r)[0] for _, n, _, r in items()}
     return "".join(f'<li><span>{e(n)}</span><i></i><b>{eur(idx[n])}</b></li>' for n in want if n in idx)
 
+def galeria_html():
+    """Todas las fotos retocadas de la inauguración: miniatura WebP y enlace a la foto grande en JPG (URL directa)."""
+    fotos = sorted(p.stem for p in (OUT / "assets/img/galeria").glob("*.jpg"))
+    try:
+        from PIL import Image
+        tam = {f: Image.open(OUT / f"assets/img/galeria/min/{f}.webp").size for f in fotos}
+    except Exception:
+        tam = {}
+    return "\n".join(f'<a class="gal-item" href="/assets/img/galeria/{f}.jpg" target="_blank" rel="noopener">'
+                     f'<img src="/assets/img/galeria/min/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]} de la inauguración" '
+                     f'width="{tam.get(f, (520, 780))[0]}" height="{tam.get(f, (520, 780))[1]}" loading="lazy" decoding="async"></a>' for f in fotos)
+
 def config_js():
     cfg = {"api": PEDIDOS_API, "marca": "sardinera", "online": PEDIDOS_ONLINE, "domicilio": DOMICILIO_ON,
            "envio": ENVIO, "minimo": MINIMO_DOMICILIO, "cps": CPS}
@@ -261,7 +280,7 @@ def org():
 
 def restaurante():
     r = {"@type": "Restaurant", "@id": url(f'locales/{LOCAL["slug"]}#local'), "name": f'{MARCA} {LOCAL["nombre"]}',
-         "url": url(f'locales/{LOCAL["slug"]}'), "image": [url("assets/img/og.jpg"), url("assets/img/fotos/terraza.jpg"), url("assets/img/fotos/barra.jpg")],
+         "url": url(f'locales/{LOCAL["slug"]}'), "image": [url("assets/img/og.jpg"), url("assets/img/maj/01-fachada.jpg"), url("assets/img/maj/02-barra.jpg"), url("assets/img/maj/03-tortilla-entera.jpg")],
          "servesCuisine": ["Española", "Tapas", "Cántabra"], "priceRange": PRECIO,
          "address": {"@type": "PostalAddress", "streetAddress": LOCAL["calle"], "postalCode": LOCAL["cp"],
                      "addressLocality": LOCAL["localidad"], "addressRegion": "Comunidad de Madrid", "addressCountry": "ES"},
@@ -296,7 +315,7 @@ def jsonld(name):
         g = [carta_ld(), migas(("Inicio", ""), ("Carta", "carta"))]
     elif name == f'locales/{LOCAL["slug"]}':
         g = [restaurante(), migas(("Inicio", ""), (LOCAL["nombre"], name))]
-    elif name in ("encargos", "nosotros", "franquicias"):
+    elif name in ("encargos", "nosotros", "franquicias", "galeria"):
         g = [migas(("Inicio", ""), (PAGES[name][0].split(" · ")[0], name))]
     return {"@context": "https://schema.org", "@graph": g} if g else None
 
@@ -311,7 +330,7 @@ def tokens(s):
         "CONTACTO_HREF": contacto_href(), "CONTACTO": contacto_txt(),
         "TITULAR": e(TITULAR), "CIF": CIF, "DOMICILIO": e(DOMICILIO), "GRUPO_URL": GRUPO_URL,
         "CARTA": carta_html(), "SUBNAV": subnav(), "DESTACADOS": destacados(),
-        "CARTA_SHOP": carta_html(True), "SUBNAV_SHOP": subnav(True), "CONFIG_JS": config_js(),
+        "CARTA_SHOP": carta_html(True), "GALERIA": galeria_html(), "SUBNAV_SHOP": subnav(True), "CONFIG_JS": config_js(),
         "ENVIO": eur(ENVIO), "MINIMO": eur(MINIMO_DOMICILIO), "CPS": ", ".join(CPS), "EMAIL": EMAIL,
         "DIRECCION": e(dir_completa()), "MAPS_Q": maps_q(), "HORARIO": e(horario_txt()),
         "APERTURA_TXT": APERTURA_TXT, "LOCAL_TEXTO": e(LOCAL["texto"]), "LOCAL_SLUG": LOCAL["slug"],
@@ -324,7 +343,7 @@ def tokens(s):
 
 PAGES = {
     # nombre (= ruta; el fichero es src/pages/<nombre>.html, con «locales/x» como «local-x»): (título, descripción, activo)
-    "index": (f"{MARCA} · Tortilla de Santander, gildas y conservas en Majadahonda",
+    "index": (f"{MARCA} Majadahonda · Tortilla de Santander y gildas",
               f"{MARCA}: un poco de norte en Majadahonda. Pinchos de tortilla de Santander, gildas, anchoas y conservas del Cantábrico, vermut y caña. Todos los días de 9:00 a 23:00 en Reyes Católicos 8.", "home"),
     "carta": (f"Carta · {MARCA} Majadahonda", "La carta de La Sardinera: tortilla de Santander, gildas, anchoas, conservas del Cantábrico, raciones, desayunos, vermut y vinos, con precios.", "carta"),
     f'locales/{LOCAL["slug"]}': (f"Bar de pinchos y tortilla en Majadahonda · {MARCA}",
@@ -332,7 +351,8 @@ PAGES = {
     "encargos": (f"Tortilla de Santander para llevar · {MARCA}", "Tortilla entera por encargo, pinchos y conservas para llevar desde nuestro local de Majadahonda.", "encargos"),
     "nosotros": (f"Del norte a la mesa · {MARCA}", "Qué es La Sardinera: la barra de pinchos de Santander, con tortilla poco hecha, gildas y conservas del Cantábrico.", "nosotros"),
     "franquicias": (f"Franquicias · {MARCA}", "Abre una Sardinera: un concepto de barra del norte, pequeño y muy afinado, del Grupo Perito Moreno 360.", "franquicias"),
-    "pedir": (f"Pide online · Tortilla y pinchos para recoger en Majadahonda · {MARCA}",
+    "galeria": (f"Fotos · {MARCA} Majadahonda", f"Fotos de {MARCA} en Majadahonda: la barra, la tortilla, los pinchos, la sala y la noche de la inauguración.", "galeria"),
+    "pedir": (f"Pide online tortilla y pinchos · {MARCA} Majadahonda",
               f"Pide online a {MARCA}: tortilla de Santander, gildas, conservas y raciones para recoger en Majadahonda. Pago seguro con tarjeta o Bizum.", "pedir"),
     "pedido": (f"Tu pedido · {MARCA}", "Estado de tu pedido.", ""),
     "condiciones-contratacion": (f"Condiciones de venta online · {MARCA}", "Condiciones de los pedidos online: precios, pago, entrega y cancelaciones.", ""),
@@ -352,7 +372,7 @@ def main():
         dest = OUT / f"{name}.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page(name, body, title, desc, active))
-    pub = ("index", "carta", *(("pedir",) if PEDIDOS_ONLINE else ()), f'locales/{LOCAL["slug"]}', "encargos", "nosotros", "franquicias")
+    pub = ("index", "carta", *(("pedir",) if PEDIDOS_ONLINE else ()), f'locales/{LOCAL["slug"]}', "galeria", "encargos", "nosotros", "franquicias")
     if DOMINIO:
         urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index' else n}</loc></url>" for n in pub)
         (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

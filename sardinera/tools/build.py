@@ -268,16 +268,16 @@ def carrusel_html(arriba=False):
     fotos = sorted(p.stem for p in (OUT / "assets/img/galeria").glob("*.jpg"))
     try:
         from PIL import Image
-        tam = {f: Image.open(OUT / f"assets/img/galeria/min/{f}.webp").size for f in fotos}
+        tam = {f: Image.open(OUT / f"assets/img/galeria/car/{f}.webp").size for f in fotos}
     except Exception:
         tam = {}
     giros = [-4, 3, -2, 5, -3, 2, -5, 4]
     pols = []
     for i, f in enumerate(fotos):
         w, h = tam.get(f, (520, 780))
-        pols.append(f'<a class="pola" href="/assets/img/galeria/{f}.jpg" target="_blank" rel="noopener" style="--r:{giros[i % len(giros)]}deg">'
-                    f'<img src="/assets/img/galeria/min/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]}" width="{w}" height="{h}" {' fetchpriority="high"' if arriba and i < 2 else (' loading="lazy"' if not arriba or i >= 6 else '')} decoding="async" draggable="false">'
-                    f'<span>{e(LEMAS_FOTO[i % len(LEMAS_FOTO)])}</span></a>')
+        pols.append(f'<figure class="pola" style="--r:{giros[i % len(giros)]}deg">'
+                    f'<img src="/assets/img/galeria/car/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]}" width="{w}" height="{h}" {' fetchpriority="high"' if arriba and i < 2 else (' loading="lazy"' if not arriba or i >= 6 else '')} decoding="async" draggable="false">'
+                    f'<figcaption>{e(LEMAS_FOTO[i % len(LEMAS_FOTO)])}</figcaption></figure>')
     return (f'<div class="carrusel{" grande" if arriba else ""}" data-carrusel role="region" aria-label="Fotos de la inauguración de Majadahonda" tabindex="0">'
             '<div class="car-pista">' + "".join(pols) + '</div></div>')
 

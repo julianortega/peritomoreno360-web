@@ -38,7 +38,7 @@ CPS = ["28220", "28221", "28222"]
 APERTURA = "2026-12-10"                 # día de apertura (para Google)
 APERTURA_TXT = "10 de diciembre"
 # Aviso de la franja roja de arriba (vacío = sin franja).
-AVISO = "Inauguración el viernes 18 de diciembre. ¡Te esperamos en Majadahonda!"
+AVISO = ""  # Inauguración del 18/12 ya pasada: sin barra de aviso (Julián, 21/12)
 MAPS_URL = ""                           # enlace de la ficha de Google Maps (vacío = búsqueda por dirección)
 # Horario por días para Google y para la web. Vacío = «Horario muy pronto».
 # Formato: [("Mo","Su","08:00","23:00")] (días de schema.org: Mo Tu We Th Fr Sa Su)

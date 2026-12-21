@@ -244,3 +244,12 @@ section{scroll-margin-top:96px}
 @media (max-width:860px){.galeria,.galeria.g3f{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.galeria .g-alta{grid-row:span 2}}
 .foto-local{margin:0}
 .foto-local img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+/* Fotos de la inauguración de Majadahonda (21/12) */
+.galeria.g4c{grid-template-columns:repeat(4,1fr);grid-auto-rows:260px}
+@media (max-width:860px){.galeria.g4c{grid-template-columns:1fr 1fr;grid-auto-rows:200px}}
+.gal{columns:4 240px;column-gap:14px}
+.gal-item{display:block;margin:0 0 14px;break-inside:avoid;border-radius:var(--r);overflow:hidden;background:var(--hueso)}
+.gal-item img{display:block;width:100%;height:auto;transition:transform .6s ease}
+.gal-item:hover img{transform:scale(1.03)}
+.grp li .th{flex:none;width:60px;height:60px;border-radius:10px;object-fit:cover;align-self:center}
+.grp li .th + div{flex:1;min-width:0}

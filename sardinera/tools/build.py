@@ -129,7 +129,7 @@ def header(active):
 <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">{svg("menu", 28)}</button>
 <nav class="nav" id="menu" aria-label="Principal">
 {a("/carta", "Carta", "carta")}
-{a("/locales/" + LOCAL["slug"], "Majadahonda", "local")}
+{a("/locales", "Locales", "local")}
 {a("/encargos", "Encargos", "encargos")}
 {a("/nosotros", "Del norte", "nosotros")}
 <div class="nav-actions">{ig}{accion}</div>
@@ -149,7 +149,7 @@ def footer():
 <div class="social">{ig}</div>
 </div>
 <div class="foot-cols">
-<div><b>Comer</b>{'<a href="/pedir">Pide online</a>' if PEDIDOS_ONLINE else ""}<a href="/carta">Carta</a><a href="{maps_url()}" target="_blank" rel="noopener">Google Maps</a><a href="/locales/{LOCAL["slug"]}">Majadahonda</a><a href="/encargos">Para llevar y encargos</a></div>
+<div><b>Comer</b>{'<a href="/pedir">Pide online</a>' if PEDIDOS_ONLINE else ""}<a href="/carta">Carta</a><a href="{maps_url()}" target="_blank" rel="noopener">Google Maps</a><a href="/locales">Locales</a><a href="/locales/{LOCAL["slug"]}">Majadahonda</a><a href="/encargos">Para llevar y encargos</a></div>
 <div><b>{e(MARCA)}</b><a href="/nosotros">Del norte</a><a href="/galeria">Fotos</a><a href="{contacto_href()}">Contacto</a></div>
 <div><b>Legal</b><a href="/aviso-legal">Aviso legal</a>{'<a href="/condiciones-contratacion">Condiciones de venta</a>' if PEDIDOS_ONLINE else ""}<a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
 </div>
@@ -334,7 +334,7 @@ def jsonld(name):
         g = [carta_ld(), migas(("Inicio", ""), ("Carta", "carta"))]
     elif name == f'locales/{LOCAL["slug"]}':
         g = [restaurante(), migas(("Inicio", ""), (LOCAL["nombre"], name))]
-    elif name in ("encargos", "nosotros", "galeria"):
+    elif name in ("encargos", "nosotros", "galeria", "locales"):
         g = [migas(("Inicio", ""), (PAGES[name][0].split(" · ")[0], name))]
     return {"@context": "https://schema.org", "@graph": g} if g else None
 
@@ -367,6 +367,7 @@ PAGES = {
     "carta": (f"Carta · {MARCA} Majadahonda", "La carta de La Sardinera: tortilla de Santander, gildas, anchoas, conservas del Cantábrico, raciones, desayunos, vermut y vinos, con precios.", "carta"),
     f'locales/{LOCAL["slug"]}': (f"Bar de pinchos y tortilla en Majadahonda · {MARCA}",
               f"{MARCA} Majadahonda, en {LOCAL['calle']}: pinchos de tortilla, gildas, conservas y raciones del norte. Dirección, horario y cómo llegar.", "local"),
+    "locales": (f"Locales · {MARCA}", f"Los locales de {MARCA}: Majadahonda (Reyes Católicos 8, abierto todos los días, para llevar y pedidos online) y, muy pronto, San Germán 11 en Madrid.", "local"),
     "encargos": (f"Tortilla de Santander para llevar · {MARCA}", "Tortilla entera por encargo, pinchos y conservas para llevar desde nuestro local de Majadahonda.", "encargos"),
     "nosotros": (f"Del norte a la mesa · {MARCA}", "Qué es La Sardinera: la barra de pinchos de Santander, con tortilla poco hecha, gildas y conservas del Cantábrico.", "nosotros"),
     "galeria": (f"Fotos · {MARCA} Majadahonda", f"Fotos de {MARCA} en Majadahonda: la barra, la tortilla, los pinchos, la sala y la noche de la inauguración.", "galeria"),
@@ -390,7 +391,7 @@ def main():
         dest = OUT / f"{name}.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page(name, body, title, desc, active))
-    pub = ("index", "carta", *(("pedir",) if PEDIDOS_ONLINE else ()), f'locales/{LOCAL["slug"]}', "galeria", "encargos", "nosotros")
+    pub = ("index", "carta", *(("pedir",) if PEDIDOS_ONLINE else ()), "locales", f'locales/{LOCAL["slug"]}', "galeria", "encargos", "nosotros")
     if DOMINIO:
         urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index' else n}</loc></url>" for n in pub)
         (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

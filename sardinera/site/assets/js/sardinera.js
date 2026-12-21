@@ -144,3 +144,40 @@
   });
   pinta();
 })();
+
+// ---------- Carrusel polaroid: pasa solo, se arrastra con el dedo o el ratón y se para al tocarlo ----------
+(function () {
+  document.querySelectorAll('[data-carrusel]').forEach(function (c) {
+    var pista = c.querySelector('.car-pista'); if (!pista) return;
+    var orig = Array.prototype.slice.call(pista.children);
+    orig.forEach(function (n) { var k = n.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; pista.appendChild(k); });
+    var hoverReal = window.matchMedia && matchMedia('(hover: hover)').matches;
+    var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vel = 0.045, pos = 0, ult = 0, parado = 0, visible = false, mitad = function () { return pista.scrollWidth / 2; };
+    var pausa = function (ms) { parado = Date.now() + (ms || 2500); };
+    function paso(t) {
+      var dt = ult ? Math.min(t - ult, 50) : 16; ult = t;
+      if (visible && !quieto && Date.now() > parado && !(hoverReal && c.matches(':hover'))) {
+        pos += vel * dt;
+        if (pos >= mitad()) pos -= mitad();
+        c.scrollLeft = pos;
+      } else { pos = c.scrollLeft; }
+      requestAnimationFrame(paso);
+    }
+    c.addEventListener('scroll', function () {
+      var m = mitad();
+      if (c.scrollLeft >= m) c.scrollLeft -= m; else if (c.scrollLeft <= 0 && Date.now() < parado) c.scrollLeft += m;
+    }, { passive: true });
+    c.addEventListener('touchstart', function () { pausa(4000); }, { passive: true });
+    c.addEventListener('wheel', function () { pausa(3000); }, { passive: true });
+    c.addEventListener('focusin', function () { pausa(6000); });
+    // Arrastrar con el ratón (en el móvil ya se arrastra con el dedo)
+    var x0 = 0, s0 = 0, abajo = false, movido = false;
+    c.addEventListener('mousedown', function (ev) { abajo = true; movido = false; x0 = ev.pageX; s0 = c.scrollLeft; c.classList.add('arrastrando'); pausa(60000); ev.preventDefault(); });
+    window.addEventListener('mousemove', function (ev) { if (!abajo) return; var d = ev.pageX - x0; if (Math.abs(d) > 4) movido = true; c.scrollLeft = s0 - d; });
+    window.addEventListener('mouseup', function () { if (!abajo) return; abajo = false; c.classList.remove('arrastrando'); pausa(2500); });
+    c.addEventListener('click', function (ev) { if (movido) { ev.preventDefault(); movido = false; } }, true);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(c); else visible = true;
+    requestAnimationFrame(paso);
+  });
+})();

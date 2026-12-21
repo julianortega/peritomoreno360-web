@@ -264,7 +264,7 @@ def galeria_html():
 
 LEMAS_FOTO = ["¡Pincho!", "Del norte a la mesa", "Poco hecha", "Otra caña", "Majadahonda", "Gilda time", "¡Que no falte!", "Recién cortada"]
 
-def carrusel_html():
+def carrusel_html(arriba=False):
     """Carrusel tipo polaroid con todas las fotos de assets/img/galeria (para añadir fotos: tools/fotos.py y build)."""
     fotos = sorted(p.stem for p in (OUT / "assets/img/galeria").glob("*.jpg"))
     try:
@@ -277,9 +277,9 @@ def carrusel_html():
     for i, f in enumerate(fotos):
         w, h = tam.get(f, (520, 780))
         pols.append(f'<a class="pola" href="/assets/img/galeria/{f}.jpg" target="_blank" rel="noopener" style="--r:{giros[i % len(giros)]}deg">'
-                    f'<img src="/assets/img/galeria/min/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]}" width="{w}" height="{h}" loading="lazy" decoding="async" draggable="false">'
+                    f'<img src="/assets/img/galeria/min/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]}" width="{w}" height="{h}" {' fetchpriority="high"' if arriba and i < 2 else (' loading="lazy"' if not arriba or i >= 6 else '')} decoding="async" draggable="false">'
                     f'<span>{e(LEMAS_FOTO[i % len(LEMAS_FOTO)])}</span></a>')
-    return ('<div class="carrusel" data-carrusel role="region" aria-label="Fotos de la inauguración de Majadahonda" tabindex="0">'
+    return (f'<div class="carrusel{" grande" if arriba else ""}" data-carrusel role="region" aria-label="Fotos de la inauguración de Majadahonda" tabindex="0">'
             '<div class="car-pista">' + "".join(pols) + '</div></div>')
 
 def config_js():
@@ -350,7 +350,7 @@ def tokens(s):
         "CONTACTO_HREF": contacto_href(), "CONTACTO": contacto_txt(),
         "TITULAR": e(TITULAR), "CIF": CIF, "DOMICILIO": e(DOMICILIO), "GRUPO_URL": GRUPO_URL,
         "CARTA": carta_html(), "SUBNAV": subnav(), "DESTACADOS": destacados(),
-        "CARTA_SHOP": carta_html(True), "GALERIA": galeria_html(), "CARRUSEL": carrusel_html(), "SUBNAV_SHOP": subnav(True), "CONFIG_JS": config_js(),
+        "CARTA_SHOP": carta_html(True), "GALERIA": galeria_html(), "CARRUSEL": carrusel_html(), "CARRUSEL_TOP": carrusel_html(True), "SUBNAV_SHOP": subnav(True), "CONFIG_JS": config_js(),
         "ENVIO": eur(ENVIO), "MINIMO": eur(MINIMO_DOMICILIO), "CPS": ", ".join(CPS), "EMAIL": EMAIL,
         "DIRECCION": e(dir_completa()), "MAPS_Q": maps_q(), "HORARIO": e(horario_txt()),
         "APERTURA_TXT": APERTURA_TXT, "LOCAL_TEXTO": e(LOCAL["texto"]), "LOCAL_SLUG": LOCAL["slug"],

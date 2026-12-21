@@ -46,6 +46,46 @@
       "source": "/vestuario",
       "destination": "/mi-vestuario",
       "permanent": true
+    },
+    {
+      "source": "/franquicias",
+      "destination": "/restauracion",
+      "permanent": false
+    },
+    {
+      "source": "/en/franquicias",
+      "destination": "/en/restauracion",
+      "permanent": false
+    },
+    {
+      "source": "/franquicia-burritos",
+      "destination": "/restauracion",
+      "permanent": false
+    },
+    {
+      "source": "/en/franquicia-burritos",
+      "destination": "/en/restauracion",
+      "permanent": false
+    },
+    {
+      "source": "/franquicia-dark-kitchen",
+      "destination": "/restauracion",
+      "permanent": false
+    },
+    {
+      "source": "/en/franquicia-dark-kitchen",
+      "destination": "/en/restauracion",
+      "permanent": false
+    },
+    {
+      "source": "/franquicias-hosteleria-royalty-bajo",
+      "destination": "/restauracion",
+      "permanent": false
+    },
+    {
+      "source": "/en/franquicias-hosteleria-royalty-bajo",
+      "destination": "/en/restauracion",
+      "permanent": false
     }
   ]
 }

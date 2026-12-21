@@ -132,7 +132,6 @@ def header(active):
 {a("/locales/" + LOCAL["slug"], "Majadahonda", "local")}
 {a("/encargos", "Encargos", "encargos")}
 {a("/nosotros", "Del norte", "nosotros")}
-{a("/franquicias", "Franquicias", "franquicias")}
 <div class="nav-actions">{ig}{accion}</div>
 </nav>
 </div>
@@ -151,7 +150,7 @@ def footer():
 </div>
 <div class="foot-cols">
 <div><b>Comer</b>{'<a href="/pedir">Pide online</a>' if PEDIDOS_ONLINE else ""}<a href="/carta">Carta</a><a href="{maps_url()}" target="_blank" rel="noopener">Google Maps</a><a href="/locales/{LOCAL["slug"]}">Majadahonda</a><a href="/encargos">Para llevar y encargos</a></div>
-<div><b>{e(MARCA)}</b><a href="/nosotros">Del norte</a><a href="/galeria">Fotos</a><a href="/franquicias">Franquicias</a><a href="{contacto_href()}">Contacto</a></div>
+<div><b>{e(MARCA)}</b><a href="/nosotros">Del norte</a><a href="/galeria">Fotos</a><a href="{contacto_href()}">Contacto</a></div>
 <div><b>Legal</b><a href="/aviso-legal">Aviso legal</a>{'<a href="/condiciones-contratacion">Condiciones de venta</a>' if PEDIDOS_ONLINE else ""}<a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
 </div>
 </div>
@@ -264,7 +263,7 @@ def galeria_html():
 
 LEMAS_FOTO = ["¡Pincho!", "Del norte a la mesa", "Poco hecha", "Otra caña", "Majadahonda", "Gilda time", "¡Que no falte!", "Recién cortada"]
 
-def carrusel_html():
+def carrusel_html(arriba=False):
     """Carrusel tipo polaroid con todas las fotos de assets/img/galeria (para añadir fotos: tools/fotos.py y build)."""
     fotos = sorted(p.stem for p in (OUT / "assets/img/galeria").glob("*.jpg"))
     try:
@@ -277,9 +276,9 @@ def carrusel_html():
     for i, f in enumerate(fotos):
         w, h = tam.get(f, (520, 780))
         pols.append(f'<a class="pola" href="/assets/img/galeria/{f}.jpg" target="_blank" rel="noopener" style="--r:{giros[i % len(giros)]}deg">'
-                    f'<img src="/assets/img/galeria/min/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]}" width="{w}" height="{h}" loading="lazy" decoding="async" draggable="false">'
+                    f'<img src="/assets/img/galeria/min/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]}" width="{w}" height="{h}" {' fetchpriority="high"' if arriba and i < 2 else (' loading="lazy"' if not arriba or i >= 6 else '')} decoding="async" draggable="false">'
                     f'<span>{e(LEMAS_FOTO[i % len(LEMAS_FOTO)])}</span></a>')
-    return ('<div class="carrusel" data-carrusel role="region" aria-label="Fotos de la inauguración de Majadahonda" tabindex="0">'
+    return (f'<div class="carrusel{" grande" if arriba else ""}" data-carrusel role="region" aria-label="Fotos de la inauguración de Majadahonda" tabindex="0">'
             '<div class="car-pista">' + "".join(pols) + '</div></div>')
 
 def config_js():
@@ -335,7 +334,7 @@ def jsonld(name):
         g = [carta_ld(), migas(("Inicio", ""), ("Carta", "carta"))]
     elif name == f'locales/{LOCAL["slug"]}':
         g = [restaurante(), migas(("Inicio", ""), (LOCAL["nombre"], name))]
-    elif name in ("encargos", "nosotros", "franquicias", "galeria"):
+    elif name in ("encargos", "nosotros", "galeria"):
         g = [migas(("Inicio", ""), (PAGES[name][0].split(" · ")[0], name))]
     return {"@context": "https://schema.org", "@graph": g} if g else None
 
@@ -350,7 +349,7 @@ def tokens(s):
         "CONTACTO_HREF": contacto_href(), "CONTACTO": contacto_txt(),
         "TITULAR": e(TITULAR), "CIF": CIF, "DOMICILIO": e(DOMICILIO), "GRUPO_URL": GRUPO_URL,
         "CARTA": carta_html(), "SUBNAV": subnav(), "DESTACADOS": destacados(),
-        "CARTA_SHOP": carta_html(True), "GALERIA": galeria_html(), "CARRUSEL": carrusel_html(), "SUBNAV_SHOP": subnav(True), "CONFIG_JS": config_js(),
+        "CARTA_SHOP": carta_html(True), "GALERIA": galeria_html(), "CARRUSEL": carrusel_html(), "CARRUSEL_TOP": carrusel_html(True), "SUBNAV_SHOP": subnav(True), "CONFIG_JS": config_js(),
         "ENVIO": eur(ENVIO), "MINIMO": eur(MINIMO_DOMICILIO), "CPS": ", ".join(CPS), "EMAIL": EMAIL,
         "DIRECCION": e(dir_completa()), "MAPS_Q": maps_q(), "HORARIO": e(horario_txt()),
         "APERTURA_TXT": APERTURA_TXT, "LOCAL_TEXTO": e(LOCAL["texto"]), "LOCAL_SLUG": LOCAL["slug"],
@@ -370,7 +369,6 @@ PAGES = {
               f"{MARCA} Majadahonda, en {LOCAL['calle']}: pinchos de tortilla, gildas, conservas y raciones del norte. Dirección, horario y cómo llegar.", "local"),
     "encargos": (f"Tortilla de Santander para llevar · {MARCA}", "Tortilla entera por encargo, pinchos y conservas para llevar desde nuestro local de Majadahonda.", "encargos"),
     "nosotros": (f"Del norte a la mesa · {MARCA}", "Qué es La Sardinera: la barra de pinchos de Santander, con tortilla poco hecha, gildas y conservas del Cantábrico.", "nosotros"),
-    "franquicias": (f"Franquicias · {MARCA}", "Abre una Sardinera: un concepto de barra del norte, pequeño y muy afinado, del Grupo Perito Moreno 360.", "franquicias"),
     "galeria": (f"Fotos · {MARCA} Majadahonda", f"Fotos de {MARCA} en Majadahonda: la barra, la tortilla, los pinchos, la sala y la noche de la inauguración.", "galeria"),
     "pedir": (f"Pide online tortilla y pinchos · {MARCA} Majadahonda",
               f"Pide online a {MARCA}: tortilla de Santander, gildas, conservas y raciones para recoger en Majadahonda. Pago seguro con tarjeta o Bizum.", "pedir"),
@@ -392,7 +390,7 @@ def main():
         dest = OUT / f"{name}.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(page(name, body, title, desc, active))
-    pub = ("index", "carta", *(("pedir",) if PEDIDOS_ONLINE else ()), f'locales/{LOCAL["slug"]}', "galeria", "encargos", "nosotros", "franquicias")
+    pub = ("index", "carta", *(("pedir",) if PEDIDOS_ONLINE else ()), f'locales/{LOCAL["slug"]}', "galeria", "encargos", "nosotros")
     if DOMINIO:
         urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index' else n}</loc></url>" for n in pub)
         (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

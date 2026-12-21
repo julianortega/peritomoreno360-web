@@ -39,5 +39,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/franquicias",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

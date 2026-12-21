@@ -135,7 +135,6 @@ def header(active):
 {a("/como-lo-hacemos", "Cómo lo hacemos", "hoy")}
 {a("/club", "Club", "club")}
 {a("/catering", "Catering", "catering")}
-{a("/franquicias", "Franquicias", "franquicias")}
 <div class="nav-actions">
 <a class="icon-btn" href="/pedir#pedido" aria-label="Tu pedido">{svg("bag")}<span class="cart-count" data-cart-count></span></a>
 <a class="btn btn-red" href="/pedir">Pide ahora</a>
@@ -155,7 +154,7 @@ def footer():
 </div>
 <div class="foot-cols">
 <div><b>Comer</b><a href="/carta">Carta</a><a href="/locales">Locales</a><a href="/pedir">Pedir online</a><a href="/catering">Catering</a><a href="/nutricion">Nutrición y alérgenos</a></div>
-<div><b>{_html.escape(MARCA)}</b><a href="/club">{_html.escape(CLUB["nombre"])}</a><a href="/franquicias">Franquicias</a><a href="/como-lo-hacemos">Cómo lo hacemos</a><a href="mailto:{EMAIL}">Contacto</a></div>
+<div><b>{_html.escape(MARCA)}</b><a href="/club">{_html.escape(CLUB["nombre"])}</a><a href="/como-lo-hacemos">Cómo lo hacemos</a><a href="mailto:{EMAIL}">Contacto</a></div>
 <div><b>Legal</b><a href="/aviso-legal">Aviso legal</a><a href="/condiciones-contratacion">Condiciones de contratación</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a></div>
 </div>
 </div>
@@ -389,7 +388,7 @@ def jsonld(name):
     elif name.startswith("locales/"):
         l = next(l for l in LOCALES if f"locales/{slug(l[0])}" == name)
         g = ([restaurante(*l)] if l[3] != "pronto" else []) + [migas(("Inicio", ""), ("Locales", "locales"), (l[0], name))]
-    elif name in ("club", "franquicias", "como-lo-hacemos", "pedir", "nutricion"):
+    elif name in ("club", "como-lo-hacemos", "pedir", "nutricion"):
         g = [migas(("Inicio", ""), (PAGES[name][0].split(" · ")[0], name))]
     return {"@context": "https://schema.org", "@graph": g} if g else None
 
@@ -479,7 +478,6 @@ PAGES = {
     "nutricion": (f"Calculadora nutricional · {MARCA_COMPLETA}", "Calorías, nutrientes y alérgenos de tu burrito o bowl.", "", "calc"),
     "locales": (f"Burritos y tacos en {CIUDAD}: locales · {MARCA_COMPLETA}", f"Burritos y tacos en {CIUDAD}: nuestros locales de " + ", ".join(f"{n} ({LOCALES_SEO[n][1]})" if LOCALES_SEO[n][1] != n else n for n, *_ in LOCALES) + ", con dirección, horario y cómo pedir.", "locales", None),
     "como-lo-hacemos": (f"Cómo lo hacemos · {MARCA_COMPLETA}", "Producto del día y cada burrito montado al momento, a la vista.", "hoy", None),
-    "franquicias": (f"Franquicias · {MARCA_COMPLETA}", f"Abre tu {MARCA}: 2% de royalty el primer año y 4% desde el segundo, sin letra pequeña.", "franquicias", None),
     "catering": (f"Catering en {CIUDAD} · {MARCA_COMPLETA}", f"Catering de burritos y tacos en todo {CIUDAD}: servicio completo o solo entrega, en bandejas listas para servir.", "catering", None),
     "club": (f"{CLUB['nombre']} · {MARCA_COMPLETA}", f"Únete gratis al {CLUB['nombre']}: cada pedido suma un sello y los sellos se convierten en comida gratis.", "club", None),
     "aviso-legal": (f"Aviso legal · {MARCA_COMPLETA}", "Aviso legal.", "", None),
@@ -529,7 +527,7 @@ def main():
         title, desc, body = local_page(*l)
         (OUT / "locales" / f"{slug(l[0])}.html").write_text(page(f"locales/{slug(l[0])}", body, title, desc, "locales"))
     if DOMINIO:
-        urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index' else n}</loc></url>" for n in ("index", "carta", "pedir", "nutricion", "club", "locales", "como-lo-hacemos", "catering", "franquicias") + tuple(f"locales/{slug(l[0])}" for l in LOCALES))
+        urls = "".join(f"<url><loc>{DOMINIO}/{'' if n == 'index' else n}</loc></url>" for n in ("index", "carta", "pedir", "nutricion", "club", "locales", "como-lo-hacemos", "catering") + tuple(f"locales/{slug(l[0])}" for l in LOCALES))
         (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
         (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMINIO}/sitemap.xml\n")
     else:

@@ -24,6 +24,8 @@ SECCIONES = [
 ]
 # Los cafés, tés y zumos están en Bebidas en el TPV; en la web van con los desayunos.
 A_DESAYUNOS = "Desayunos & meriendas"
+# Los descafeinados (Julián 22/12/2026) van con los desayunos, en su propio grupo, después de los cafés.
+A_DESAYUNOS_TAMBIEN = {"Descafeinados"}
 NOMBRE_GRUPO = {A_DESAYUNOS: "Cafés, tés y zumos", "Pescado": "Del mar", "": "Y además"}
 # Nombres del TPV que en la web se leen mejor de otra forma.
 NOMBRE_WEB = {"Normal con cebolla": "Tortilla con cebolla", "Con bonito y mayonesa": "Tortilla con bonito y mayonesa",
@@ -61,9 +63,9 @@ def _carta():
     filas = _leer()
     out = []
     for sid, titulo, subt, cat in SECCIONES:
-        mias = [f for f in filas if f[0] == cat and f[1] != A_DESAYUNOS]
+        mias = [f for f in filas if f[0] == cat and f[1] != A_DESAYUNOS and f[1] not in A_DESAYUNOS_TAMBIEN]
         if cat == "Desayunos":
-            mias += [f for f in filas if f[1] == A_DESAYUNOS]
+            mias += [f for f in filas if f[1] == A_DESAYUNOS or f[1] in A_DESAYUNOS_TAMBIEN]
         grupos = {}
         for c, sub, nombre, desc, precio, orden in sorted(mias, key=lambda f: (f[1] == "", f[5])):
             g = NOMBRE_GRUPO.get(sub, sub)

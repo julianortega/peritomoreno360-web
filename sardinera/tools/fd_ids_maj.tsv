@@ -17,12 +17,12 @@ Botella Tres Maris Verdejo|18.00|48117594-9444-413d-b47f-6fc08b11e6b2
 Botella Vicenta Mater|32.00|a078b751-19a7-4360-b991-e4fe7bd5013e
 Bowl de yogur con granola|4.90|c4fd6acf-b400-45ba-94b6-05c9218396df
 Brownie|3.95|ceb39c21-ad1d-4499-ab67-7362fccef4a8
-Café americano|2.20|e2c64914-fe47-4195-889b-58f33f0f2832
-Café con leche|2.40|3226ca34-7dad-48b1-8161-f9060aaa484e
-Café cortado|2.20|e24a1bba-aba5-4bb0-9469-8617bb2b2b3f
-Café solo|1.90|19b6fb6d-1807-479f-9e3f-71add5096ddc
+Café americano|2.00|e2c64914-fe47-4195-889b-58f33f0f2832
+Café con leche|2.10|3226ca34-7dad-48b1-8161-f9060aaa484e
+Café cortado|2.00|e24a1bba-aba5-4bb0-9469-8617bb2b2b3f
+Café solo|1.70|19b6fb6d-1807-479f-9e3f-71add5096ddc
 Caña|2.20|066efd83-98c6-4f2a-bb2b-e14656612a08
-Capuchino|2.50|962a3925-9218-4b4b-acfb-b8d17ad3fdca
+Capuchino|2.20|962a3925-9218-4b4b-acfb-b8d17ad3fdca
 Cesta de pan con mantequilla ahumada|4.50|5641f1e3-793d-4190-bbf5-64ee91e9ca41
 Cesta especial desayuno|8.95|fe73955e-a2c8-44cd-bb4c-2cd2dcac58c2
 Chai latte|3.50|a7bec904-4e17-4315-925e-f9d221508e7d
@@ -54,7 +54,7 @@ Doble|3.50|2bf74fb2-f5b3-4510-9cb1-b9a0eeec1e80
 Ensalada de tomate con ventresca|12.50|42a575cb-a3f1-4e78-93de-2338fa45c10c
 Fanta Limón|2.95|f0dacf38-bc56-4d08-9d51-ba18968125c5
 Fanta Naranja|2.95|4b50deae-b161-4955-928b-b1b72ca1dd32
-Flat white|2.80|a6587722-1970-4b38-b8fe-bdb661793dc7
+Flat white|2.50|a6587722-1970-4b38-b8fe-bdb661793dc7
 Foie|12.00|41d83e99-c81a-4053-a099-af2636591969
 Fuze Tea limón|2.80|0d9dcfaf-7ba0-418e-97e6-20527980aba5
 Gilda con queso|2.50|48372054-eae3-44de-babc-5829ea7677bd
@@ -129,3 +129,9 @@ Zumo de melocotón|2.50|e09c5dce-fde1-4195-8cff-fedcceaec925
 Zumo de naranja natural|3.50|fc15c2d9-4127-4679-9d39-d066f72728f7
 Zumo de piña|2.50|63e7087a-6c90-4bd4-8c6f-dc7b3508cf64
 Zumo de tomate|2.50|66bad958-a08e-4515-ab47-9e3ce5d01460
+Solo descafeinado|1.70|e712af2a-9192-474a-8c4f-3ab27235b6f9
+Cortado descafeinado|2.00|164b0a1a-3ac8-49b9-83f6-0a3f7d0ecf71
+Café con leche descafeinado|2.10|80b966b6-bfe5-4b80-9781-95f990533520
+Americano descafeinado|2.00|21a48f99-0024-4b48-af6b-9671363bc09e
+Capuchino descafeinado|2.20|5ae4241f-c34b-4e60-806c-265ee174a261
+Flat white descafeinado|2.50|9fac6288-291b-4ea6-9194-3c6073174133

@@ -19,7 +19,7 @@ MARCA = "La Sardinera"
 LEMA = "Del norte a la mesa"
 DOMINIO = "https://lasardinera.com"     # dominio de la web (genera canonical y sitemap)
 EMAIL = "info@lasardinera.com"          # correo de contacto público
-TELEFONO = ""                           # teléfono público del local (vacío = no se enseña; nada de móviles personales)
+TELEFONO = "672 70 37 05"                         # teléfono público del local (vacío = no se enseña; nada de móviles personales)
 INSTAGRAM = "https://www.instagram.com/la.sardinera/"
 GRUPO_URL = "https://www.peritomoreno360.com"
 # Titular de la web y de la marca, y quien vende y cobra los pedidos online: siempre Perito Moreno 360 (Julián, 25/11).
@@ -90,7 +90,7 @@ def contacto_href():
 
 def contacto_txt():
     if EMAIL and TELEFONO:
-        return f'<a href="mailto:{EMAIL}">{EMAIL}</a> o en el {e(TELEFONO)}'
+        return f'<a href="mailto:{EMAIL}">{EMAIL}</a> o llámanos al <a href="{tel_href()}">{e(TELEFONO)}</a>'
     return f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else f'el teléfono <a href="{tel_href()}">{e(TELEFONO)}</a>'
 
 def horario_txt():

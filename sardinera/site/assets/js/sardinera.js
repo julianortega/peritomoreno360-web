@@ -42,12 +42,51 @@
   if (!shop || !C) return;
 
   var items = {};
-  shop.querySelectorAll('li[data-id]').forEach(function (li) {
-    items[li.dataset.id] = { li: li, name: li.querySelector('h4').textContent, sala: +li.dataset.sala, dom: li.dataset.dom === '' ? null : +li.dataset.dom };
-  });
+  function leerItems() {
+    items = {};
+    shop.querySelectorAll('li[data-id]').forEach(function (li) {
+      items[li.dataset.id] = { li: li, name: li.querySelector('h4').textContent, sala: +li.dataset.sala, dom: li.dataset.dom === '' ? null : +li.dataset.dom };
+    });
+  }
+  leerItems();
   var cesta = get('sard_cesta', {}), modo = C.domicilio ? get('sard_modo', 'domicilio') : 'recoger';
   Object.keys(cesta).forEach(function (id) { if (!items[id]) delete cesta[id]; });
-  var precio = function (it) { return modo === 'domicilio' ? it.dom : it.sala; };
+
+  // La carta en vivo, la misma del TPV del local (Julián, 23/12/2026): categorías, orden, nombres y precios, y lo
+  // agotado hoy sale agotado. Si Flight Director no responde, se queda la carta de la página.
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var slug = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  function cartaEnVivo(c) {
+    var fotos = {};
+    shop.querySelectorAll('li[data-id]').forEach(function (li) { var im = li.querySelector('img.th'); if (im) fotos[li.dataset.id] = im.outerHTML; });
+    var html = '', nav = '';
+    c.categorias.forEach(function (cat) {
+      var id = 'p-' + slug(cat.nombre);
+      nav += '<a href="#' + id + '">' + esc(cat.nombre) + '</a>';
+      html += '<section id="' + id + '" class="menu-sec"><div class="menu-head"><h2 class="display">' + esc(cat.nombre) + '</h2></div><div class="grps">';
+      cat.grupos.forEach(function (g) {
+        html += '<div class="grp">' + (g.nombre ? '<h3>' + esc(g.nombre) + '</h3>' : '') + '<ul>';
+        g.productos.forEach(function (p) {
+          var nota = p.agotado ? 'Agotado hoy' : !p.online ? 'Solo en el local' : '';
+          html += '<li data-id="' + p.id + '" data-sala="' + p.precio.toFixed(2) + '" data-dom=""' + (p.agotado || !p.online ? ' data-no="1"' : '') + '>' + (fotos[p.id] || '') +
+            '<div><h4>' + esc(p.nombre) + '</h4>' + (p.descripcion ? '<p>' + esc(p.descripcion) + '</p>' : '') + (nota ? '<p class="agotado"><b>' + nota + '</b></p>' : '') + '</div>' +
+            '<span class="p">' + eur(p.precio) + '</span>' + (p.agotado || !p.online ? '' : '<button class="add" type="button" aria-label="Añadir ' + esc(p.nombre) + '">+</button>') + '</li>';
+        });
+        html += '</ul></div>';
+      });
+      html += '</div></section>';
+    });
+    if (!html) return;
+    shop.innerHTML = html;
+    var sub = document.querySelector('nav.subnav > div'); if (sub) sub.innerHTML = nav;
+    leerItems();
+    Object.keys(items).forEach(function (id) { if (items[id].li.dataset.no) { items[id].no = true; items[id].li.classList.add('off'); } });
+    Object.keys(cesta).forEach(function (id) { if (!items[id] || items[id].no) delete cesta[id]; });
+    pinta();
+  }
+  fetch(C.api + '/api/pedidos-web?marca=' + encodeURIComponent(C.marca)).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (c) { if (c && c.categorias) cartaEnVivo(c); }).catch(function () {});
+  var precio = function (it) { return it.no ? null : modo === 'domicilio' ? it.dom : it.sala; };
 
   var $ = function (s) { return document.querySelectorAll(s); };
   var form = document.querySelector('[data-checkout]'), err = document.querySelector('[data-err]'), warn = document.querySelector('[data-warn]');

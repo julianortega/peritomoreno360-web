@@ -42,7 +42,8 @@ AVISO = ""  # Inauguración del 18/12 ya pasada: sin barra de aviso (Julián, 21
 MAPS_URL = ""                           # enlace de la ficha de Google Maps (vacío = búsqueda por dirección)
 # Horario por días para Google y para la web. Vacío = «Horario muy pronto».
 # Formato: [("Mo","Su","08:00","23:00")] (días de schema.org: Mo Tu We Th Fr Sa Su)
-HORARIO = [("Mo", "Su", "09:00", "23:00")]
+# Julián (22/12/2026): el horario oficial es el de la ficha de Google, abriendo a las 9:30.
+HORARIO = [("Mo", "Th", "09:30", "22:00"), ("Fr", "Sa", "09:30", "23:30"), ("Su", "Su", "09:30", "23:00")]
 LOCAL = {
     "nombre": "Majadahonda",
     "slug": "majadahonda",
@@ -98,7 +99,7 @@ def horario_txt():
         return f"Abrimos el {APERTURA_TXT}. Horario muy pronto."
     out = []
     for a, b, h1, h2 in HORARIO:
-        dias = DIAS[a] if a == b else f"{DIAS[a]} a {DIAS[b]}"
+        dias = DIAS[a] if a == b else f"{DIAS[a]} {'y' if ORDEN.index(b) - ORDEN.index(a) == 1 else 'a'} {DIAS[b]}"
         dias = "todos los días" if (a, b) == ("Mo", "Su") else dias
         out.append(f"{dias.capitalize()}, de {h1} a {h2}")
     return " · ".join(out)
@@ -363,7 +364,7 @@ def tokens(s):
 PAGES = {
     # nombre (= ruta; el fichero es src/pages/<nombre>.html, con «locales/x» como «local-x»): (título, descripción, activo)
     "index": (f"{MARCA} Majadahonda · Tortilla de Santander y gildas",
-              f"{MARCA}: un poco de norte en Majadahonda. Pinchos de tortilla de Santander, gildas, anchoas y conservas del Cantábrico, vermut y caña. Todos los días de 9:00 a 23:00 en Reyes Católicos 8.", "home"),
+              f"{MARCA}: un poco de norte en Majadahonda. Pinchos de tortilla de Santander, gildas, anchoas y conservas del Cantábrico, vermut y caña. Abierto todos los días desde las 9:30 en Reyes Católicos 8.", "home"),
     "carta": (f"Carta · {MARCA} Majadahonda", "La carta de La Sardinera: tortilla de Santander, gildas, anchoas, conservas del Cantábrico, raciones, desayunos, vermut y vinos, con precios.", "carta"),
     f'locales/{LOCAL["slug"]}': (f"Bar de pinchos y tortilla en Majadahonda · {MARCA}",
               f"{MARCA} Majadahonda, en {LOCAL['calle']}: pinchos de tortilla, gildas, conservas y raciones del norte. Dirección, horario y cómo llegar.", "local"),

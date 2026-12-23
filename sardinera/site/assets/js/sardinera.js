@@ -21,6 +21,49 @@
   }
 })();
 
+// ---------- Página «Carta»: en vivo desde el TPV de Majadahonda (Julián, 23/12/2026) ----------
+// Mismas categorías, orden, nombres y precios que el TPV, y lo agotado hoy marcado. Si Flight Director no responde,
+// se queda la carta de la página (que es la que leen los buscadores).
+(function () {
+  var C = window.SARDINERA, caja = document.querySelector('[data-carta]');
+  if (!C || !caja || !window.fetch) return;
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var slug = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  var eur = function (n) { return n.toFixed(2).replace('.', ',') + ' €'; };
+  fetch(C.api + '/api/pedidos-web?marca=' + encodeURIComponent(C.marca)).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+    if (!c || !c.categorias || !c.categorias.length) return;
+    var fotos = {};
+    caja.querySelectorAll('li').forEach(function (li) { var im = li.querySelector('img.th'), h = li.querySelector('h4'); if (im && h) fotos[h.textContent.trim().toLowerCase()] = im.outerHTML; });
+    var html = '', nav = '';
+    c.categorias.forEach(function (cat) {
+      var id = slug(cat.nombre);
+      nav += '<a href="#' + id + '">' + esc(cat.nombre) + '</a>';
+      html += '<section id="' + id + '" class="menu-sec"><div class="menu-head"><h2 class="display">' + esc(cat.nombre) + '</h2></div><div class="grps">';
+      cat.grupos.forEach(function (g) {
+        html += '<div class="grp">' + (g.nombre ? '<h3>' + esc(g.nombre) + '</h3>' : '') + '<ul>';
+        g.productos.forEach(function (p) {
+          html += '<li' + (p.agotado ? ' class="off"' : '') + '>' + (fotos[p.nombre.trim().toLowerCase()] || '') + '<div><h4>' + esc(p.nombre) + '</h4>' +
+            (p.descripcion ? '<p>' + esc(p.descripcion) + '</p>' : '') + (p.agotado ? '<p class="agotado"><b>Agotado hoy</b></p>' : '') + '</div><span class="p">' + eur(p.precio) + '</span></li>';
+        });
+        html += '</ul></div>';
+      });
+      html += '</div></section>';
+    });
+    caja.innerHTML = html;
+    var sub = document.querySelector('nav.subnav > div');
+    if (sub) {
+      sub.innerHTML = nav;
+      var links = sub.querySelectorAll('a');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); }); });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        caja.querySelectorAll('.menu-sec').forEach(function (s) { io.observe(s); });
+      }
+    }
+  }).catch(function () {});
+})();
+
 // ---------- Pide online: cesta, modo (domicilio / recoger) y pago ----------
 (function () {
   var C = window.SARDINERA, shop = document.querySelector('[data-shop]');

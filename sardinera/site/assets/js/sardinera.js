@@ -50,6 +50,25 @@
       html += '</div></section>';
     });
     caja.innerHTML = html;
+    // Schema Menu (SEO, 28/12/2026): el mismo del TPV, sin lo agotado hoy. Si falla, queda el de la página.
+    try {
+      var ld = document.querySelector('script[type="application/ld+json"]'), dj = JSON.parse(ld.textContent);
+      var menu = (dj['@graph'] || []).filter(function (x) { return x['@type'] === 'Menu'; })[0];
+      if (menu) {
+        menu.hasMenuSection = c.categorias.map(function (cat) {
+          var items = [];
+          cat.grupos.forEach(function (g) { g.productos.forEach(function (p) {
+            if (p.agotado) return;
+            var it = { '@type': 'MenuItem', name: p.nombre.trim() };
+            if (p.descripcion) it.description = p.descripcion.trim();
+            it.offers = { '@type': 'Offer', price: Number(p.precio).toFixed(2), priceCurrency: 'EUR' };
+            items.push(it);
+          }); });
+          return { '@type': 'MenuSection', name: cat.nombre, hasMenuItem: items };
+        }).filter(function (x) { return x.hasMenuItem.length; });
+        ld.textContent = JSON.stringify(dj);
+      }
+    } catch (e) {}
     var sub = document.querySelector('nav.subnav > div');
     if (sub) {
       sub.innerHTML = nav;

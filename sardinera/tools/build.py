@@ -211,6 +211,9 @@ def items():
 # Fotos reales de plato (inauguración de Majadahonda, 21/12): nombre en la web -> foto de /assets/img/galeria.
 FOTO_PLATO = {"Tortilla con cebolla": "sardinera-maj-54", "Sardinero": "sardinera-maj-59"}
 
+REGMA_NOTA = '<div class="regma-nota"><img src="/assets/img/regma/regma-logo.png" alt="Regma" width="71" height="22" loading="lazy"><span>Helado natural Regma, hecho en Cantabria desde 1933</span></div>'
+
+
 def foto_plato(n):
     f = FOTO_PLATO.get(n)
     return (f'<img class="th" src="/assets/img/galeria/min/{f}.webp" alt="{e(n)}" width="120" height="120" loading="lazy">' if f else "")
@@ -232,6 +235,8 @@ def carta_html(shop=False):
             if not rows:
                 continue
             h = f'<h3>{e(gname)}</h3>' if gname else ""
+            if gname and gname.strip().lower() == "helados" and not shop:   # franja de Regma (29/12/2026); igual en sardinera.js
+                h += REGMA_NOTA
             gs.append(f'<div class="grp">{h}<ul>{"".join(rows)}</ul></div>')
         if not gs:
             continue
@@ -259,7 +264,7 @@ def galeria_html():
     except Exception:
         tam = {}
     return "\n".join(f'<a class="gal-item" href="/assets/img/galeria/{f}.jpg" target="_blank" rel="noopener">'
-                     f'<img src="/assets/img/galeria/min/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]} de la inauguración" '
+                     f'<img src="/assets/img/galeria/min/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]}" '
                      f'width="{tam.get(f, (520, 780))[0]}" height="{tam.get(f, (520, 780))[1]}" loading="lazy" decoding="async"></a>' for f in fotos)
 
 LEMAS_FOTO = ["¡Pincho!", "Del norte a la mesa", "Poco hecha", "Otra caña", "Majadahonda", "Gilda time", "¡Que no falte!", "Recién cortada"]
@@ -279,7 +284,7 @@ def carrusel_html(arriba=False):
         pols.append(f'<figure class="pola" style="--r:{giros[i % len(giros)]}deg">'
                     f'<img src="/assets/img/galeria/car/{f}.webp" alt="{e(MARCA)} Majadahonda, foto {f[-2:]}" width="{w}" height="{h}" {' fetchpriority="high"' if arriba and i < 2 else (' loading="lazy"' if not arriba or i >= 6 else '')} decoding="async" draggable="false">'
                     f'<figcaption>{e(LEMAS_FOTO[i % len(LEMAS_FOTO)])}</figcaption></figure>')
-    return (f'<div class="carrusel{" grande" if arriba else ""}" data-carrusel role="region" aria-label="Fotos de la inauguración de Majadahonda" tabindex="0">'
+    return (f'<div class="carrusel{" grande" if arriba else ""}" data-carrusel role="region" aria-label="Fotos de La Sardinera Majadahonda" tabindex="0">'
             '<div class="car-pista">' + "".join(pols) + '</div></div>')
 
 def config_js():
@@ -371,7 +376,7 @@ PAGES = {
     "locales": (f"Locales · {MARCA}", f"Los locales de {MARCA}: Majadahonda (Reyes Católicos 8, abierto todos los días, para llevar y pedidos online) y, muy pronto, San Germán 11 en Madrid.", "local"),
     "encargos": (f"Tortilla de Santander para llevar · {MARCA}", "Tortilla entera por encargo, pinchos y conservas para llevar desde nuestro local de Majadahonda.", "encargos"),
     "nosotros": (f"Del norte a la mesa · {MARCA}", "Qué es La Sardinera: la barra de pinchos de Santander, con tortilla poco hecha, gildas y conservas del Cantábrico.", "nosotros"),
-    "galeria": (f"Fotos · {MARCA} Majadahonda", f"Fotos de {MARCA} en Majadahonda: la barra, la tortilla, los pinchos, la sala y la noche de la inauguración.", "galeria"),
+    "galeria": (f"Fotos · {MARCA} Majadahonda", f"Fotos de {MARCA} en Majadahonda: la barra, la tortilla, los pinchos y la sala.", "galeria"),
     "pedir": (f"Pide online tortilla y pinchos · {MARCA} Majadahonda",
               f"Pide online a {MARCA}: tortilla de Santander, gildas, conservas y raciones para recoger en Majadahonda. Pago seguro con tarjeta o Bizum.", "pedir"),
     "pedido": (f"Tu pedido · {MARCA}", "Estado de tu pedido.", ""),

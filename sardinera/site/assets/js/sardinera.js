@@ -26,10 +26,13 @@
 // se queda la carta de la página (que es la que leen los buscadores).
 // Foto de cada plato, la misma del TPV y el comandero (Julián, 29/12/2026: foto grande en la carta de pedidos).
 // Las bebidas se ven enteras (botellas y latas), lo demás recortado.
+// Fotos que en FD son de otro plato: mejor sin foto (29/12/2026): café americano y su descafeinado (sale con un bollo)
+// y mejillones en oliva (la lata es de los picantes).
+window.sardSinFoto = { 'e2c64914-fe47-4195-889b-58f33f0f2832': 1, '21a48f99-0024-4b48-af6b-9671363bc09e': 1, '2b5cbe2b-4ab8-45a1-aabf-b966f6221963': 1 };
 window.sardFoto = function (p, cat, esc) {
-  if (!p.foto) return '';
+  if (!p.foto || window.sardSinFoto[p.id]) return '';
   var beb = /cerveza|vino|refresco|bebida|copa|chupito/i.test(cat);
-  return '<img class="th' + (beb ? ' bebida' : '') + '" src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" width="160" height="160" loading="lazy" decoding="async" onerror="this.remove()">';
+  return '<img class="th' + (beb ? ' bebida' : '') + '" src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" width="640" height="480" loading="lazy" decoding="async" onerror="var l=this.parentNode;this.remove();if(l)l.classList.remove(\'foto\')">';
 };
 (function () {
   var C = window.SARDINERA, caja = document.querySelector('[data-carta]');
@@ -49,7 +52,8 @@ window.sardFoto = function (p, cat, esc) {
       cat.grupos.forEach(function (g) {
         html += '<div class="grp">' + (g.nombre ? '<h3>' + esc(g.nombre) + '</h3>' : '') + '<ul>';
         g.productos.forEach(function (p) {
-          html += '<li' + (p.agotado ? ' class="off"' : '') + '>' + (window.sardFoto(p, cat.nombre, esc) || fotos[p.nombre.trim().toLowerCase()] || '') + '<div><h4>' + esc(p.nombre) + '</h4>' +
+          var fo = window.sardFoto(p, cat.nombre, esc) || fotos[p.nombre.trim().toLowerCase()] || '';
+          html += '<li class="' + (p.agotado ? 'off' : '') + (fo ? ' foto' : '') + '">' + fo + '<div><h4>' + esc(p.nombre) + '</h4>' +
             (p.descripcion ? '<p>' + esc(p.descripcion) + '</p>' : '') + (p.agotado ? '<p class="agotado"><b>Agotado hoy</b></p>' : '') + '</div><span class="p">' + eur(p.precio) + '</span></li>';
         });
         html += '</ul></div>';
@@ -137,7 +141,8 @@ window.sardFoto = function (p, cat, esc) {
         html += '<div class="grp">' + (g.nombre ? '<h3>' + esc(g.nombre) + '</h3>' : '') + '<ul>';
         g.productos.forEach(function (p) {
           var nota = p.agotado ? 'Agotado hoy' : !p.online ? 'Solo en el local' : '';
-          html += '<li data-id="' + p.id + '" data-sala="' + p.precio.toFixed(2) + '" data-dom=""' + (p.agotado || !p.online ? ' data-no="1"' : '') + '>' + (window.sardFoto(p, cat.nombre, esc) || fotos[p.id] || '') +
+          var fo = window.sardFoto(p, cat.nombre, esc) || fotos[p.id] || '';
+          html += '<li data-id="' + p.id + '" data-sala="' + p.precio.toFixed(2) + '" data-dom=""' + (p.agotado || !p.online ? ' data-no="1"' : '') + (fo ? ' class="foto"' : '') + '>' + fo +
             '<div><h4>' + esc(p.nombre) + '</h4>' + (p.descripcion ? '<p>' + esc(p.descripcion) + '</p>' : '') + (nota ? '<p class="agotado"><b>' + nota + '</b></p>' : '') + '</div>' +
             '<span class="p">' + eur(p.precio) + '</span>' + (p.agotado || !p.online ? '' : '<button class="add" type="button" aria-label="Añadir ' + esc(p.nombre) + '">+</button>') + '</li>';
         });

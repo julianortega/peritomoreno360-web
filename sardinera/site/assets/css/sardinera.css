@@ -301,8 +301,18 @@ section{scroll-margin-top:96px}
 .grp li p.agotado b{color:#b4461f;font-size:.85em;text-transform:uppercase;letter-spacing:.04em}
 .grp li.off h4,.grp li.off .p{opacity:.55}
 
-/* Fotos grandes en la carta y en la carta de pedidos (Julián, 29/12/2026); las mismas del TPV, en webp ligero */
-.grp li .th{width:96px;height:96px;border-radius:12px;background:var(--hueso)}
-.grp li .th.bebida{object-fit:contain;background:#fff;padding:4px}
-.shop-menu .grp li .th{width:108px;height:108px}
-@media (min-width:861px){.grp li .th{width:120px;height:120px}.shop-menu .grp li .th{width:150px;height:150px}}
+/* Fotos grandes en la carta y en la carta de pedidos (Julián, 29/12/2026); las mismas del TPV, en webp ligero.
+   Móvil: la foto a todo el ancho de la tarjeta y debajo nombre, precio y +. Ordenador: tarjetas en columnas con la foto arriba. */
+.grp li .th{background:var(--hueso)}
+.grp li .th.bebida{object-fit:contain;background:#fff;padding:6px}
+.grp li.foto{flex-wrap:wrap;align-items:center}
+.grp li.foto .th{width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
+.grp li.foto>div{flex:1 1 0}
+@media (min-width:861px){
+.grp ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;align-items:start}
+.grp li{flex-wrap:wrap;align-items:center;align-content:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px}
+.grp li>div{flex:1 1 100%}
+.grp li .p{margin-right:auto}
+.grp li.foto .th{flex:1 1 100%}
+.grps,.shop-menu .grps{grid-template-columns:1fr}
+}

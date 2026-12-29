@@ -34,6 +34,10 @@ window.sardFoto = function (p, cat, esc) {
   var beb = /cerveza|vino|refresco|bebida|copa|chupito/i.test(cat);
   return '<img class="th' + (beb ? ' bebida' : '') + '" src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" width="640" height="480" loading="lazy" decoding="async" onerror="var l=this.parentNode;this.remove();if(l)l.classList.remove(\'foto\')">';
 };
+// Franja de Regma bajo «Helados» en la carta (29/12/2026), también cuando la carta se pinta desde Flight Director.
+window.sardNotaGrupo = function (nombre) {
+  return /^helados$/i.test(String(nombre || '').trim()) ? '<div class="regma-nota"><img src="/assets/img/regma/regma-logo.png" alt="Regma" width="71" height="22" loading="lazy"><span>Helado natural Regma, hecho en Cantabria desde 1933</span></div>' : '';
+};
 (function () {
   var C = window.SARDINERA, caja = document.querySelector('[data-carta]');
   if (!C || !caja || !window.fetch) return;
@@ -50,7 +54,7 @@ window.sardFoto = function (p, cat, esc) {
       nav += '<a href="#' + id + '">' + esc(cat.nombre) + '</a>';
       html += '<section id="' + id + '" class="menu-sec"><div class="menu-head"><h2 class="display">' + esc(cat.nombre) + '</h2></div><div class="grps">';
       cat.grupos.forEach(function (g) {
-        html += '<div class="grp">' + (g.nombre ? '<h3>' + esc(g.nombre) + '</h3>' : '') + '<ul>';
+        html += '<div class="grp">' + (g.nombre ? '<h3>' + esc(g.nombre) + '</h3>' + window.sardNotaGrupo(g.nombre) : '') + '<ul>';
         g.productos.forEach(function (p) {
           var fo = window.sardFoto(p, cat.nombre, esc) || fotos[p.nombre.trim().toLowerCase()] || '';
           html += '<li class="' + (p.agotado ? 'off' : '') + (fo ? ' foto' : '') + '">' + fo + '<div><h4>' + esc(p.nombre) + '</h4>' +

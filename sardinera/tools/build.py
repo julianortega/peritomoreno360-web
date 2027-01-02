@@ -374,7 +374,7 @@ PAGES = {
     f'locales/{LOCAL["slug"]}': (f"Bar de pinchos y tortilla en Majadahonda · {MARCA}",
               f"{MARCA} Majadahonda, en {LOCAL['calle']}: pinchos de tortilla, gildas, conservas y raciones del norte. Dirección, horario y cómo llegar.", "local"),
     "locales": (f"Locales · {MARCA}", f"Los locales de {MARCA}: Majadahonda (Reyes Católicos 8, abierto todos los días, para llevar y pedidos online) y, muy pronto, San Germán 11 en Madrid.", "local"),
-    "encargos": (f"Tortilla de Santander para llevar · {MARCA}", "Tortilla entera por encargo, pinchos y conservas para llevar desde nuestro local de Majadahonda.", "encargos"),
+    "encargos": (f"Tortilla entera para llevar en Majadahonda · {MARCA}", "Encarga tu tortilla entera de cebolla, con bonito y mayonesa o con jamón y queso y recógela en La Sardinera Majadahonda. También pinchos y conservas para llevar.", "encargos"),
     "nosotros": (f"Del norte a la mesa · {MARCA}", "Qué es La Sardinera: la barra de pinchos de Santander, con tortilla poco hecha, gildas y conservas del Cantábrico.", "nosotros"),
     "galeria": (f"Fotos · {MARCA} Majadahonda", f"Fotos de {MARCA} en Majadahonda: la barra, la tortilla, los pinchos y la sala.", "galeria"),
     "pedir": (f"Pide online tortilla y pinchos · {MARCA} Majadahonda",
